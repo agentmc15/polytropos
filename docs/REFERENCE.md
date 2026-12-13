@@ -185,70 +185,74 @@ Orchestration policy (same file, `orchestration_policy`): orchestrator tier `fro
 
 ### Copilot — `data/pricing.copilot.json`
 
-Derived from `data/pricing.copilot.json`, `cached_date` **2026-09-24** — 31 rows across 6 vendors. Rates are USD per million tokens; Copilot settles them in `billing_unit.name` = **AIC** at `usd_per_credit` 0.01, so credits = USD ÷ that field — the unit itself is data, never a literal in a skill.
+Derived from `data/pricing.copilot.json`, `cached_date` **2026-12-13** — 31 rows across 6 vendors. Rates are USD per million tokens; Copilot settles them in `billing_unit.name` = **AIC** at `usd_per_credit` 0.01, so credits = USD ÷ that field — the unit itself is data, never a literal in a skill.
 
-6 retired models live apart from the roster, in `retired_models`, each with its `retired_on` date and `replacement`: they keep historical sessions costable, and no routing, preference, forecast or dispatch path reads them (`claude-opus-4.5`, `claude-opus-4.6`, `claude-sonnet-4.5`, `claude-sonnet-4.6`, `gemini-3.1-pro`, `mai-code-1-flash`). 11 rows carry a `long_context` step-up block and 2 carry a `promo` window; both are broken out under the main table.
+19 retired models live apart from the roster, in `retired_models`, each with its `retired_on` date and `replacement`: they keep historical sessions costable, and no routing, preference, forecast or dispatch path reads them (`claude-opus-4.5`, `claude-opus-4.6`, `claude-opus-4.7`, `claude-opus-4.8`, `claude-opus-4.8-fast`, `claude-opus-5`, `claude-sonnet-4.5`, `claude-sonnet-4.6`, `gemini-3.1-pro`, `gemini-3.5-flash`, `gemini-3.6-flash`, `gemini-3.7-flash`, `gpt-5-mini`, `gpt-5.4`, `gpt-5.4-mini`, `gpt-5.5`, `gpt-5.6-terra`, `kimi-k2.7-code`, `mai-code-1-flash`). 14 rows carry a `long_context` step-up block and 3 carry a `promo` window; both are broken out under the main table.
 
 | Model id | Display | Vendor | Tier | Input | Cached in | Cache write | Output | Flags |
 |---|---|---|---|---:|---:|---:|---:|---|
-| `claude-fable-5` | Claude Fable 5 | anthropic | frontier | $10 | $1 | $12.5 | $50 | — |
-| `claude-fable-5.1` | Claude Fable 5.1 | anthropic | frontier | $10 | $0.25 | $12.5 | $50 | — |
 | `gpt-6-astra` | GPT-6 Astra | openai | frontier | $10 | $1 | $12.5 | $50 | long-context ≥272,000 |
-| `claude-opus-4.8-fast` | Claude Opus 4.8 (fast mode) | anthropic | strong | $10 | $1 | $12.5 | $50 | — |
-| `claude-opus-4.7` | Claude Opus 4.7 | anthropic | strong | $5 | $0.5 | $6.25 | $25 | — |
-| `claude-opus-4.8` | Claude Opus 4.8 | anthropic | strong | $5 | $0.5 | $6.25 | $25 | — |
-| `claude-opus-5` | Claude Opus 5 | anthropic | strong | $5 | $0.5 | $6.25 | $25 | — |
-| `gpt-5.5` | GPT-5.5 | openai | strong | $5 | $0.5 | — | $30 | long-context ≥272,000 |
-| `claude-opus-5.5` | Claude Opus 5.5 | anthropic | strong | $4 | $0.2 | $5 | $20 | — |
-| `gpt-5.6-sol` | GPT-5.6 Sol | openai | strong | $4 | $0.4 | $5 | $20 | long-context ≥272,000 |
-| `kimi-k3` | Kimi K3 | moonshot | strong | $3 | $0.3 | — | $15 | — |
+| `claude-fable-5.1` | Claude Fable 5.1 | anthropic | frontier | $10 | $0.25 | $12.5 | $50 | — |
+| `claude-fable-5.2` | Claude Fable 5.2 | anthropic | frontier | $8 | $0.2 | $10 | $40 | — |
+| `claude-fable-5` | Claude Fable 5 | anthropic | frontier | $10 | $1 | $12.5 | $50 | — |
+| `gpt-6.2-astra` | GPT-6.2 Astra | openai | frontier | $8 | $0.4 | $10 | $40 | long-context ≥272,000 |
+| `gpt-6.3-astra` | GPT-6.3 Astra | openai | frontier | $8 | $0.4 | $10 | $40 | long-context ≥272,000 |
 | `gpt-6-sol` | GPT-6 Sol | openai | strong | $2 | $0.2 | $2.5 | $10 | long-context ≥272,000 |
 | `gpt-6.1-sol` | GPT-6.1 Sol | openai | strong | $2 | $0.1 | $2.5 | $10 | long-context ≥272,000 |
-| `grok-4.6` | Grok 4.6 | xai | strong | $2 | $0.5 | — | $6 | long-context ≥200,000 |
+| `claude-opus-5.5` | Claude Opus 5.5 | anthropic | strong | $4 | $0.2 | $5 | $20 | — |
 | `gpt-5.3-codex` | GPT-5.3-Codex | openai | strong | $1.75 | $0.175 | — | $14 | — |
-| `gpt-5.4` | GPT-5.4 | openai | mid | $2.5 | $0.25 | — | $15 | long-context ≥272,000 |
-| `claude-sonnet-5` | Claude Sonnet 5 | anthropic | mid | $2 | $0.2 | $2.5 | $10 | — |
-| `claude-sonnet-5.5` | Claude Sonnet 5.5 | anthropic | mid | $2 | $0.2 | $2.5 | $10 | — |
-| `gpt-5.6-terra` | GPT-5.6 Terra | openai | mid | $2 | $0.2 | $2.5 | $12 | long-context ≥272,000 |
-| `grok-4.7` | Grok 4.7 | xai | mid | $2 | $0.5 | — | $6 | long-context ≥200,000 |
-| `gemini-3.5-flash` | Gemini 3.5 Flash | google | mid | $1.5 | $0.15 | — | $9 | — |
-| `kimi-k2.7-code` | Kimi K2.7 Code | moonshot | mid | $0.95 | $0.19 | — | $4 | — |
-| `gemini-3.6-flash` | Gemini 3.6 Flash | google | mid | $0.75 | $0.075 | — | $3.75 | promo until 2026-12-31 |
-| `gemini-3.7-flash` | Gemini 3.7 Flash | google | mid | $0.75 | $0.075 | — | $3.75 | — |
+| `gpt-5.6-sol` | GPT-5.6 Sol | openai | strong | $4 | $0.4 | $5 | $20 | long-context ≥272,000 |
+| `grok-4.6` | Grok 4.6 | xai | strong | $2 | $0.5 | — | $6 | long-context ≥200,000 |
+| `kimi-k3` | Kimi K3 | moonshot | strong | $3 | $0.3 | — | $15 | — |
+| `gemini-4-argon` | Gemini 4 Argon | google | strong | $4 | $0.2 | — | $20 | — |
+| `gemini-4-carbon` | Gemini 4 Carbon | google | strong | $4 | $0.2 | — | $20 | — |
+| `gpt-6.2-sol` | GPT-6.2 Sol | openai | strong | $2 | $0.1 | $2.5 | $10 | long-context ≥272,000 |
+| `mai-code-2` | MAI Code 2 | microsoft | strong | $0.5 | $0.025 | — | $2.5 | promo until 2027-05-16 |
 | `gemini-3.8-flash` | Gemini 3.8 Flash | google | mid | $0.75 | $0.075 | — | $3.75 | promo until 2026-12-31 |
-| `claude-haiku-4.5` | Claude Haiku 4.5 | anthropic | cheap | $1 | $0.1 | $1.25 | $5 | — |
-| `gpt-5.4-mini` | GPT-5.4 mini | openai | cheap | $0.75 | $0.075 | — | $4.5 | — |
-| `gpt-5-mini` | GPT-5 mini | openai | cheap | $0.25 | $0.025 | — | $2 | — |
-| `gpt-5.6-luna` | GPT-5.6 Luna | openai | cheap | $0.2 | $0.02 | $0.25 | $1.2 | long-context ≥200,000 |
-| `mai-code-1.1-flash` | MAI-Code-1.1-Flash | microsoft | cheap | $0.2 | $0.02 | — | $1.2 | — |
+| `claude-sonnet-5` | Claude Sonnet 5 | anthropic | mid | $2 | $0.2 | $2.5 | $10 | — |
+| `claude-sonnet-5.5` | Claude Sonnet 5.5 | anthropic | mid | $2 | $0.1 | $2.5 | $10 | — |
+| `gpt-6.1-terra` | GPT-6.1 Terra | openai | mid | $1 | $0.05 | $1.25 | $5 | long-context ≥272,000 |
+| `gemini-4-hydrogen` | Gemini 4 Hydrogen | google | mid | $1.5 | $0.075 | — | $7.5 | — |
+| `grok-4.7` | Grok 4.7 | xai | mid | $2 | $0.5 | — | $6 | long-context ≥200,000 |
+| `grok-4.5` | Grok 4.5 | xai | mid | $2 | $0.5 | — | $6 | long-context ≥200,000 |
+| `gemini-4-neon` | Gemini 4 Neon | google | mid | $3 | $0.15 | — | $15 | — |
 | `gpt-6-luna` | GPT-6 Luna | openai | cheap | $0.1 | $0.01 | $0.125 | $0.5 | long-context ≥272,000 |
+| `mai-code-1.1-flash` | MAI-Code-1.1-Flash | microsoft | cheap | $0.2 | $0.02 | — | $1.2 | — |
+| `claude-haiku-4.5` | Claude Haiku 4.5 | anthropic | cheap | $1 | $0.1 | $1.25 | $5 | — |
+| `claude-haiku-5.5` | Claude Haiku 5.5 | anthropic | cheap | $0.1 | $0.01 | $0.125 | $0.5 | long-context ≥100,000 |
+| `gpt-5.6-luna` | GPT-5.6 Luna | openai | cheap | $0.2 | $0.02 | $0.25 | $1.2 | long-context ≥200,000 |
+| `mai-code-2-flash` | MAI Code 2 Flash | microsoft | cheap | $0.05 | $0.005 | — | $0.25 | promo until 2027-05-16 |
 
 A `—` in the cache-write column means the file records no cache-write rate for that row, not that cache writes are free.
 
-**Long-context blocks** (10 rows) — these rates apply only when a *single request's* input-token count exceeds the row's threshold, never to an aggregated session or task-profile total:
+**Long-context blocks** (14 rows) — these rates apply only when a *single request's* input-token count exceeds the row's threshold, never to an aggregated session or task-profile total:
 
 | Model id | Threshold (input tokens) | Input | Cached in | Cache write | Output |
 |---|---:|---:|---:|---:|---:|
 | `gpt-6-astra` | 272,000 | $20 | $2 | $25 | $75 |
-| `gpt-5.5` | 272,000 | $10 | $1 | — | $45 |
-| `gpt-5.6-sol` | 272,000 | $8 | $0.8 | $10 | $30 |
 | `gpt-6-sol` | 272,000 | $4 | $0.4 | $5 | $15 |
 | `gpt-6.1-sol` | 272,000 | $4 | $0.2 | $5 | $15 |
-| `grok-4.6` | 200,000 | $4 | $1 | — | $12 |
-| `gpt-5.4` | 272,000 | $5 | $0.5 | — | $22.5 |
-| `gpt-5.6-terra` | 272,000 | $4 | $0.4 | $5 | $18 |
-| `grok-4.7` | 200,000 | $4 | $1 | — | $12 |
-| `gpt-5.6-luna` | 200,000 | $0.4 | $0.04 | $0.5 | $1.8 |
+| `gpt-6.1-terra` | 272,000 | $2 | $0.1 | $2.5 | $7.5 |
 | `gpt-6-luna` | 272,000 | $0.2 | $0.02 | $0.25 | $0.75 |
+| `claude-haiku-5.5` | 100,000 | $0.5 | $0.05 | $0.625 | $2.5 |
+| `gpt-5.6-sol` | 272,000 | $8 | $0.8 | $10 | $30 |
+| `gpt-5.6-luna` | 200,000 | $0.4 | $0.04 | $0.5 | $1.8 |
+| `grok-4.6` | 200,000 | $4 | $1 | — | $12 |
+| `grok-4.7` | 200,000 | $4 | $1 | — | $12 |
+| `grok-4.5` | 200,000 | $4 | $1 | — | $12 |
+| `gpt-6.2-astra` | 272,000 | $16 | $0.8 | $20 | $60 |
+| `gpt-6.3-astra` | 272,000 | $16 | $0.8 | $20 | $60 |
+| `gpt-6.2-sol` | 272,000 | $4 | $0.2 | $5 | $15 |
 
-**Promotional windows** (2 rows) — the post-promo rate is not published, so re-check `update_from` after the date rather than assuming the rate holds:
+**Promotional windows** (3 rows) — a post-promo rate is published only for some rows (a row's `promo.note` carries it when it is), so re-check `update_from` after the date rather than assuming the rate holds:
 
 | Model id | Promo until |
 |---|---|
-| `gemini-3.6-flash` | 2026-12-31 |
 | `gemini-3.8-flash` | 2026-12-31 |
+| `mai-code-2` | 2027-05-16 |
+| `mai-code-2-flash` | 2027-05-16 |
 
-Plans in the same file: `free` $0/mo, `pro` $10/mo / 1,500 AIC, `pro-plus` $39/mo / 7,000 AIC, `max` $200/mo / 20,000 AIC, `business` price not recorded, `enterprise` price not recorded. Effort ladder (`knobs.reasoning_efforts`, ascending display form): Low, Medium, High, Extra High, Max.
+Plans in the same file: `free` $0/mo, `pro` $10/mo / 1,500 AIC, `pro-plus` $39/mo / 7,000 AIC, `max` $100/mo / 20,000 AIC, `business` price not recorded, `enterprise` price not recorded. Effort ladder (`knobs.reasoning_efforts`, ascending display form): Low, Medium, High, Extra High, Max.
 
 How the file was checked is recorded in the file itself: `pricing_refresh_note` for the rates, and `model_ids_note` for the *roster* (which ids the picker actually offers). Read those notes rather than assuming a listed model is selectable.
 

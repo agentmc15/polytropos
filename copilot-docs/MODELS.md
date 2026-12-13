@@ -14,7 +14,7 @@ a preference file was read from, which tiers carry a pin, which model ids are ex
 each symbolic tier (`cheap`, `mid`, `strong`, `frontier`) currently resolves to and why.
 
 <!-- BEGIN GENERATED: model-preferences -->
-Snapshot: `data/pricing.copilot.json` (cached_date 2026-09-24) — pricing sha256 `80df97c4c954bf1fc9be1f92f78c006eb25a4eb0d6357ba033d2117df9bbc612`, roster sha256 `a99041c2aacc42d4b0224c7e5915221b0e27bc2027ec7e0c002517d06faff91b`.
+Snapshot: `data/pricing.copilot.json` (cached_date 2026-12-13) — pricing sha256 `be25a82e232703689995c9b705e0bab656d60eb26e8667dde61b8e299697316f`, roster sha256 `ae2d6d551442779f89507282dc0941f35aa0ac1a563d08238836045c311a183f`.
 
 - Prefs source: `(none — defaults)`
 
@@ -53,41 +53,41 @@ per-million-token rates, any notes the pricing data itself carries, and whether 
 eligible or excluded under active preferences.
 
 <!-- BEGIN GENERATED: model-roster -->
-Snapshot: `data/pricing.copilot.json` (cached_date 2026-09-24) — pricing sha256 `80df97c4c954bf1fc9be1f92f78c006eb25a4eb0d6357ba033d2117df9bbc612`, roster sha256 `a99041c2aacc42d4b0224c7e5915221b0e27bc2027ec7e0c002517d06faff91b`.
+Snapshot: `data/pricing.copilot.json` (cached_date 2026-12-13) — pricing sha256 `be25a82e232703689995c9b705e0bab656d60eb26e8667dde61b8e299697316f`, roster sha256 `ae2d6d551442779f89507282dc0941f35aa0ac1a563d08238836045c311a183f`.
 
 | Model | Display | Vendor | Tier | Input $/MTok | Cached input $/MTok | Output $/MTok | Notes | Preference |
 |---|---|---|---|---|---|---|---|---|
 | `gpt-6-astra` | GPT-6 Astra | openai | frontier | 10.0 | 1.0 | 50.0 | Current default frontier lane. Account /model picker and a zero-prompt CLI check confirmed this slug on 2026-09-24. GitHub lists base and >272K single-request rates. | eligible |
 | `claude-fable-5.1` | Claude Fable 5.1 | anthropic | frontier | 10.0 | 0.25 | 50.0 | Account /model picker and a zero-prompt CLI check confirmed this slug on 2026-09-24. GitHub documents default Anthropic retention for Fable requests, so it is an opt-in frontier alternative rather than the no-preference default. | eligible |
+| `claude-fable-5.2` | Claude Fable 5.2 | anthropic | frontier | 8.0 | 0.2 | 40.0 | Added 2026-11-16 from GitHub's models-and-pricing page (GA); GitHub's per-client matrix lists it for Copilot CLI. The slug follows this file's naming convention and has had no /model picker or zero-prompt CLI check. GitHub documents default Anthropic retention for Fable requests, so it is an opt-in frontier alternative: it sits after Claude Fable 5.1, and GPT-6 Astra stays the no-preference frontier default. | eligible |
 | `claude-fable-5` | Claude Fable 5 | anthropic | frontier | 10.0 | 1.0 | 50.0 | Earlier Fable frontier alternative. GitHub documents default Anthropic retention for Fable requests; use only when that policy is acceptable. GPT-6 Astra leads the no-preference frontier lane. | eligible |
 | `gpt-6-sol` | GPT-6 Sol | openai | strong | 2.0 | 0.2 | 10.0 | Current default strong lane. Account /model picker and a zero-prompt CLI check confirmed this slug on 2026-09-24. GitHub lists base and >272K single-request rates. | eligible |
 | `gpt-6.1-sol` | GPT-6.1 Sol | openai | strong | 2.0 | 0.1 | 10.0 | Added 2026-10-04 from GitHub's models-and-pricing page (GA; base and >272K single-request rates) and seen in this account's Copilot CLI 1.0.91 model list. A separate strong model, not a replacement: it sits after GPT-6 Sol, which stays the no-preference strong default. Same rates as GPT-6 Sol except half the cached-input rate. | eligible |
 | `claude-opus-5.5` | Claude Opus 5.5 | anthropic | strong | 4.0 | 0.2 | 20.0 | Account /model picker and a zero-prompt CLI check confirmed this slug on 2026-09-24. Current Anthropic strong alternative at lower published rates than prior Opus entries. | eligible |
-| `claude-opus-4.8` | Claude Opus 4.8 | anthropic | strong | 5.0 | 0.5 | 25.0 | GitHub-listed Anthropic strong alternative. The active strong default is GPT-6 Sol; route by the current tier order and account availability. | eligible |
-| `claude-opus-4.7` | Claude Opus 4.7 | anthropic | strong | 5.0 | 0.5 | 25.0 | Scheduled to retire 2026-10-02; GitHub recommends Claude Opus 5. Keep only for compatibility while the provider still lists it. | eligible |
-| `gpt-5.5` | GPT-5.5 | openai | strong | 5.0 | 0.5 | 30.0 | OpenAI powerful alternative; step-up rates above 272K input tokens. GPT-6 Sol is the current strong default. | eligible |
 | `gpt-5.3-codex` | GPT-5.3-Codex | openai | strong | 1.75 | 0.175 | 14.0 | Coding-focused OpenAI strong alternative; its active status and pricing are confirmed by GitHub's current catalog. | eligible |
-| `claude-opus-4.8-fast` | Claude Opus 4.8 (fast mode) | anthropic | strong | 10.0 | 1.0 | 50.0 | Preview fast mode with GitHub-listed $10/$1/$12.50/$50 per-MTok rates. Select it only when its latency tradeoff is appropriate for the task. | eligible |
 | `gemini-3.8-flash` | Gemini 3.8 Flash | google | mid | 0.75 | 0.075 | 3.75 | Current default mid lane. Account /model picker and a zero-prompt CLI check confirmed this slug on 2026-09-24. | eligible |
 | `claude-sonnet-5` | Claude Sonnet 5 | anthropic | mid | 2.0 | 0.2 | 10.0 | Current Anthropic versatile alternative for day-to-day coding, tests, docs, and refactors. | eligible |
-| `claude-sonnet-5.5` | Claude Sonnet 5.5 | anthropic | mid | 2.0 | 0.2 | 10.0 | Added 2026-10-04 from GitHub's models-and-pricing page (GA, same rates as Claude Sonnet 5) and seen in this account's Copilot CLI 1.0.91 model list. Sits after Claude Sonnet 5, which keeps its place in the mid lane; no zero-prompt check was run. | eligible |
-| `gpt-5.4` | GPT-5.4 | openai | mid | 2.5 | 0.25 | 15.0 | OpenAI workhorse; step-up rates above 272K input tokens. | eligible |
-| `gemini-3.5-flash` | Gemini 3.5 Flash | google | mid | 1.5 | 0.15 | 9.0 | Scheduled to retire 2026-10-02; GitHub recommends Gemini 3.8 Flash. Retained only while the provider still lists it. | eligible |
-| `kimi-k2.7-code` | Kimi K2.7 Code | moonshot | mid | 0.95 | 0.19 | 4.0 | Scheduled to retire 2026-10-02; GitHub recommends Kimi K3. Retained only while the provider still lists it. | eligible |
+| `claude-sonnet-5.5` | Claude Sonnet 5.5 | anthropic | mid | 2.0 | 0.1 | 10.0 | Added 2026-10-04 from GitHub's models-and-pricing page (GA) and seen in this account's Copilot CLI 1.0.91 model list. Sits after Claude Sonnet 5, which keeps its place in the mid lane; no zero-prompt check was run. At the 2026-11-16 refresh GitHub lists its cached-input rate at $0.10 per MTok, half of Claude Sonnet 5's; the other rates match Claude Sonnet 5. | eligible |
+| `gpt-6.1-terra` | GPT-6.1 Terra | openai | mid | 1.0 | 0.05 | 5.0 | Added 2026-11-16 from GitHub's models-and-pricing page (GA); GitHub's per-client matrix lists it for Copilot CLI. The slug follows this file's naming convention and has had no /model picker or zero-prompt CLI check. GitHub classifies it as Versatile and lists base and >272K single-request rates. It follows the Claude Sonnet rows, so Gemini 3.8 Flash stays the no-preference mid default. | eligible |
+| `gemini-4-hydrogen` | Gemini 4 Hydrogen | google | mid | 1.5 | 0.075 | 7.5 | Added 2026-11-16 from GitHub's models-and-pricing page (GA); GitHub's per-client matrix lists it for Copilot CLI. The slug follows this file's naming convention and has had no /model picker or zero-prompt CLI check. GitHub classifies it as Versatile. Gemini 3.8 Flash stays the no-preference mid default. | eligible |
 | `gpt-6-luna` | GPT-6 Luna | openai | cheap | 0.1 | 0.01 | 0.5 | Current default cheap lane. Account /model picker and a zero-prompt CLI check confirmed this slug on 2026-09-24. GitHub lists base and >272K single-request rates. | eligible |
 | `mai-code-1.1-flash` | MAI-Code-1.1-Flash | microsoft | cheap | 0.2 | 0.02 | 1.2 | Account /model picker and a zero-prompt CLI check confirmed this slug on 2026-09-24. Replaces retired MAI-Code-1-Flash. | eligible |
 | `claude-haiku-4.5` | Claude Haiku 4.5 | anthropic | cheap | 1.0 | 0.1 | 5.0 | GitHub-listed Anthropic lightweight alternative for classification, extraction, formatting, and bulk work. | eligible |
-| `gpt-5-mini` | GPT-5 mini | openai | cheap | 0.25 | 0.025 | 2.0 | GitHub-listed OpenAI lightweight alternative for lookups and bulk work. GPT-6 Luna currently has the lowest active input rate. | eligible |
-| `gpt-5.4-mini` | GPT-5.4 mini | openai | cheap | 0.75 | 0.075 | 4.5 | Lightweight OpenAI model. | eligible |
+| `claude-haiku-5.5` | Claude Haiku 5.5 | anthropic | cheap | 0.1 | 0.01 | 0.5 | Added 2026-11-16 from GitHub's models-and-pricing page (GA); GitHub's per-client matrix lists it for Copilot CLI. The slug follows this file's naming convention and has had no /model picker or zero-prompt CLI check. GitHub classifies it as Lightweight and lists base and >100K single-request rates. It follows Claude Haiku 4.5, and GPT-6 Luna stays the no-preference cheap default. | eligible |
 | `gpt-5.6-sol` | GPT-5.6 Sol | openai | strong | 4.0 | 0.4 | 20.0 | OpenAI powerful alternative. GitHub's current pricing page confirms base and >272K single-request rates. | eligible |
-| `gpt-5.6-terra` | GPT-5.6 Terra | openai | mid | 2.0 | 0.2 | 12.0 | Balanced OpenAI mid-tier alternative. GitHub's current pricing page confirms base and >272K single-request rates. | eligible |
 | `gpt-5.6-luna` | GPT-5.6 Luna | openai | cheap | 0.2 | 0.02 | 1.2 | Affordable OpenAI alternative. GitHub's current pricing page confirms base and >200K single-request rates; the lower threshold applies to one request, not cumulative session totals. | eligible |
-| `claude-opus-5` | Claude Opus 5 | anthropic | strong | 5.0 | 0.5 | 25.0 | GitHub-listed strong Anthropic alternative. Current official pricing confirms this row. | eligible |
-| `gemini-3.6-flash` | Gemini 3.6 Flash | google | mid | 0.75 | 0.075 | 3.75 | Scheduled to retire 2026-10-02; GitHub recommends Gemini 3.8 Flash. GitHub's current promotional pricing is published through 2026-12-31; retain this row only while the provider still lists it. | eligible |
 | `grok-4.6` | Grok 4.6 | xai | strong | 2.0 | 0.5 | 6.0 | GitHub's current pricing page confirms base and >200K single-request rates. Grok 4.7 is the newer current alternative. | eligible |
-| `gemini-3.7-flash` | Gemini 3.7 Flash | google | mid | 0.75 | 0.075 | 3.75 | GitHub's current pricing page confirms this promotional row; Gemini 3.8 Flash is the newer current alternative. | eligible |
 | `grok-4.7` | Grok 4.7 | xai | mid | 2.0 | 0.5 | 6.0 | Account /model picker and a zero-prompt CLI check confirmed this slug on 2026-09-24. GitHub lists base and >200K single-request rates. | eligible |
+| `grok-4.5` | Grok 4.5 | xai | mid | 2.0 | 0.5 | 6.0 | Added 2026-11-16 from GitHub's models-and-pricing page (GA); GitHub's per-client matrix lists it for Copilot CLI. The slug follows this file's naming convention and has had no /model picker or zero-prompt CLI check. GitHub classifies it as Versatile and lists base and >200K single-request rates, the same as Grok 4.6 and Grok 4.7. | eligible |
 | `kimi-k3` | Kimi K3 | moonshot | strong | 3.0 | 0.3 | 15.0 | Account /model picker and a zero-prompt CLI check confirmed this slug on 2026-09-24. GitHub classifies it as Powerful. | eligible |
+| `gemini-4-argon` | Gemini 4 Argon | google | strong | 4.0 | 0.2 | 20.0 | Added 2026-11-16 from GitHub's models-and-pricing page (GA); GitHub's per-client matrix lists it for Copilot CLI. The slug follows this file's naming convention and has had no /model picker or zero-prompt CLI check. GitHub classifies it as Powerful. GPT-6 Sol stays the no-preference strong default. Since 2026-12-01 GitHub lists $4/$0.20/$20 per MTok; the prior $2/$0.10/$10 promotional rates ended 2026-11-30 and apply only to historical usage in that period. | eligible |
+| `gemini-4-carbon` | Gemini 4 Carbon | google | strong | 4.0 | 0.2 | 20.0 | Added 2026-11-16 from GitHub's models-and-pricing page (GA); GitHub's per-client matrix lists it for Copilot CLI. The slug follows this file's naming convention and has had no /model picker or zero-prompt CLI check. GitHub classifies it as Powerful. GPT-6 Sol stays the no-preference strong default. Since 2026-12-01 GitHub lists $4/$0.20/$20 per MTok; the prior $2/$0.10/$10 promotional rates ended 2026-11-30 and apply only to historical usage in that period. | eligible |
+| `gpt-6.2-astra` | GPT-6.2 Astra | openai | frontier | 8.0 | 0.4 | 40.0 | Added 2026-12-13 from GitHub's models-and-pricing page (GA); GitHub's per-client matrix lists it for Copilot CLI. The slug follows this file's naming convention and has had no /model picker or zero-prompt CLI check. It follows the existing frontier lane default, which remains unchanged. | eligible |
+| `gpt-6.3-astra` | GPT-6.3 Astra | openai | frontier | 8.0 | 0.4 | 40.0 | Added 2026-12-13 from GitHub's models-and-pricing page (GA); GitHub's per-client matrix lists it for Copilot CLI. The slug follows this file's naming convention and has had no /model picker or zero-prompt CLI check. It follows the existing frontier lane default, which remains unchanged. | eligible |
+| `gpt-6.2-sol` | GPT-6.2 Sol | openai | strong | 2.0 | 0.1 | 10.0 | Added 2026-12-13 from GitHub's models-and-pricing page (GA); GitHub's per-client matrix lists it for Copilot CLI. The slug follows this file's naming convention and has had no /model picker or zero-prompt CLI check. It follows the existing strong lane default, which remains unchanged. | eligible |
+| `gemini-4-neon` | Gemini 4 Neon | google | mid | 3.0 | 0.15 | 15.0 | Added 2026-12-13 from GitHub's models-and-pricing page (GA); GitHub's per-client matrix lists it for Copilot CLI. The slug follows this file's naming convention and has had no /model picker or zero-prompt CLI check. It follows the existing mid lane default, which remains unchanged. | eligible |
+| `mai-code-2` | MAI Code 2 | microsoft | strong | 0.5 | 0.025 | 2.5 | Added 2026-12-13 from GitHub's models-and-pricing page (GA); GitHub's per-client matrix lists it for Copilot CLI. The slug follows this file's naming convention and has had no /model picker or zero-prompt CLI check. It follows the existing strong lane default, which remains unchanged. | eligible |
+| `mai-code-2-flash` | MAI Code 2 Flash | microsoft | cheap | 0.05 | 0.005 | 0.25 | Added 2026-12-13 from GitHub's models-and-pricing page (GA); GitHub's per-client matrix lists it for Copilot CLI. The slug follows this file's naming convention and has had no /model picker or zero-prompt CLI check. It follows the existing cheap lane default, which remains unchanged. | eligible |
 <!-- END GENERATED: model-roster -->
 
 ## Reading tiers and task fit
@@ -108,7 +108,7 @@ Some models expose a configurable reasoning-effort control; others do not. The t
 read directly from the pricing data's own knob facts.
 
 <!-- BEGIN GENERATED: reasoning-knobs -->
-Snapshot: `data/pricing.copilot.json` (cached_date 2026-09-24) — pricing sha256 `80df97c4c954bf1fc9be1f92f78c006eb25a4eb0d6357ba033d2117df9bbc612`, roster sha256 `a99041c2aacc42d4b0224c7e5915221b0e27bc2027ec7e0c002517d06faff91b`.
+Snapshot: `data/pricing.copilot.json` (cached_date 2026-12-13) — pricing sha256 `be25a82e232703689995c9b705e0bab656d60eb26e8667dde61b8e299697316f`, roster sha256 `ae2d6d551442779f89507282dc0941f35aa0ac1a563d08238836045c311a183f`.
 
 | Reasoning effort |
 |---|
@@ -138,7 +138,7 @@ output-token count. These are convenience buckets for estimation, not measured t
 particular task.
 
 <!-- BEGIN GENERATED: task-profiles -->
-Snapshot: `data/pricing.copilot.json` (cached_date 2026-09-24) — pricing sha256 `80df97c4c954bf1fc9be1f92f78c006eb25a4eb0d6357ba033d2117df9bbc612`, roster sha256 `a99041c2aacc42d4b0224c7e5915221b0e27bc2027ec7e0c002517d06faff91b`.
+Snapshot: `data/pricing.copilot.json` (cached_date 2026-12-13) — pricing sha256 `be25a82e232703689995c9b705e0bab656d60eb26e8667dde61b8e299697316f`, roster sha256 `ae2d6d551442779f89507282dc0941f35aa0ac1a563d08238836045c311a183f`.
 
 | Profile | Label | Input tokens | Output tokens |
 |---|---|---|---|
