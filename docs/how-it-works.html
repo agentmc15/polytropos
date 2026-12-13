@@ -70,12 +70,13 @@
 <table>
   <tr><th>Model</th><th>Input $/MTok</th><th>Output $/MTok</th><th>Relative cost</th></tr>
   <tr><td class="tier-fable">Fable 5.1</td><td class="num">$10</td><td class="num">$50</td><td>2.5× Opus, 5× Sonnet, 10× Haiku 4.5</td></tr>
+  <tr><td class="tier-fable">Fable 5.2</td><td class="num">$8</td><td class="num">$40</td><td>priced below Fable 5.1 and listed after it; not the frontier default yet — the frontier tier keeps resolving to Fable 5.1 until the default is moved on purpose in <code>pricing.json</code></td></tr>
   <tr><td class="tier-opus">Opus 5.5</td><td class="num">$4</td><td class="num">$20</td><td>baseline daily driver</td></tr>
   <tr><td class="tier-sonnet">Sonnet 5.5</td><td class="num">$2</td><td class="num">$10</td><td>near the Opus tier at high effort</td></tr>
   <tr><td class="tier-haiku">Haiku 4.5</td><td class="num">$1</td><td class="num">$5</td><td>bulk/simple API work; the haiku tier's current default</td></tr>
   <tr><td class="tier-haiku">Haiku 5.5</td><td class="num">$0.1</td><td class="num">$0.5</td><td>priced for prompts up to its threshold, higher rate above it (see <code>data/pricing.json</code>); not the haiku default yet — the haiku tier keeps resolving to Haiku 4.5 until Claude Code can dispatch Haiku 5.5; moving its row up in <code>pricing.json</code> is the whole switch</td></tr>
 </table>
-<p class="note">Prices cached 2026-10-07 in <code>data/pricing.json</code> — the single source of truth; nothing else hard-codes a price.</p>
+<p class="note">Prices cached 2026-12-13 in <code>data/pricing.json</code> — the single source of truth; nothing else hard-codes a price.</p>
 <p>Running Fable 5.1 as a standing default is harmless on a subscription (dollars don't change) but becomes a 2.5×–10× overpayment the day Fable moves to pay-per-token. Usage mix is local and changes over time, so <code>python3 bin/cost_report.py --days 30</code> is the evidence for a current account rather than a fixed example here.</p>
 <p>The plugin solves three problems: <strong>per-task routing</strong> with a cost estimate before running, the <strong>Fable escalation pattern</strong> (use Fable only for the portion that needs it, and make its quality persist afterward), and <strong>visibility</strong> (historical spend analysis plus an ambient statusline).</p>
 
@@ -264,7 +265,7 @@ routing_scorecard.py &lt;slug&gt; --session &lt;id&gt;  ← measure (§6): did t
   <li><strong>Advisory routing is a feature, not a gap</strong> — automation lives where it's reliable: agent frontmatter and dispatch-time <code>model</code> parameters.</li>
 </ul>
 
-<p class="note" style="margin-top:3rem; border-top:1px solid var(--line); padding-top:1rem;">polytropos · refreshed 2026-10-23 · prices snapshot cached 2026-10-07 in <code>data/pricing.json</code></p>
+<p class="note" style="margin-top:3rem; border-top:1px solid var(--line); padding-top:1rem;">polytropos · refreshed 2026-10-23 · prices snapshot cached 2026-12-13 in <code>data/pricing.json</code></p>
 
 </div>
 </body>

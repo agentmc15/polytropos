@@ -32,7 +32,7 @@
       "kind": "markdown",
       "title": "GitHub Copilot CLI Documentation Center",
       "authoring_mode": "estimated",
-      "sources_sha256": "01ee193a45a56d4683e16b5b5d1ab705db1eb54e640db2dbacbe0cecc0721fb1",
+      "sources_sha256": "1ec69795e37fe7b78c939b5f4285356179224fd04f08ddd3ca0733acce03650f",
       "measurement": {
         "bytes": 3586,
         "words": 564,
@@ -302,7 +302,7 @@
       "kind": "markdown",
       "title": "Costs and AIC accounting",
       "authoring_mode": "estimated",
-      "sources_sha256": "a75e2e6433b729b63fbe5337e722a1b6178aa07db01d6a31ae482899c4e373e1",
+      "sources_sha256": "46fadf0534456d89fa8896b95b2edb687031a0aa3a3c2f73a2bb8257f2312d7f",
       "measurement": {
         "bytes": 8430,
         "words": 1350,
@@ -347,7 +347,7 @@
       "kind": "markdown",
       "title": "Practical workflows",
       "authoring_mode": "estimated",
-      "sources_sha256": "ba6eba7bbca11f1d3c42900d537a347ad69afc9343a8c8d42e79bb0d1d5aa4b6",
+      "sources_sha256": "f770e6d350ac91a9b5bcce0711833f948920affaafd675ca47fded0f5629e8c1",
       "measurement": {
         "bytes": 12380,
         "words": 1997,

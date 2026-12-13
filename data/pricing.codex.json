@@ -1,7 +1,7 @@
 {
-  "cached_date": "2026-09-24",
-  "update_from": "GPT-6 API rates and long-context thresholds were refreshed from https://developers.openai.com/api/docs/pricing and model identities from https://developers.openai.com/api/docs/models on 2026-09-24. The local `codex debug models` catalog confirmed GPT-6 Astra, Sol, and Luna availability plus their supported reasoning levels. Historical GPT-5.6 rates remain retained for past-estimate continuity. Plan prices remain separately sourced from https://openai.com/chatgpt/pricing.",
-  "model_ids_note": "GPT-6 Astra, Sol, and Luna match the local Codex runtime catalog captured on 2026-09-24; they are the active frontier, strong, and cheap policy targets. GPT-5.6 Terra remains the active mid target. GPT-5.6 Sol and Luna remain available cost-only entries for historical estimates, not routing targets. GPT-5.5 is runtime-available but cost-only for this policy. GPT-5.4 nano is transcribed from the pricing screenshot and was absent from the runtime roster (which listed a distinct GPT-5.4 mini), so nano is marked unavailable and cost-only. codex-auto-review remains a non-selectable observed id with an explicitly assumed rate.",
+  "cached_date": "2026-12-13",
+  "update_from": "API rates, prompt-cache prices, and long-context thresholds were checked on 2026-12-13 against https://developers.openai.com/api/docs/pricing and model identities against https://developers.openai.com/api/docs/models. The local Codex model catalog captured on the same date supplied only availability and supported reasoning efforts. No model request was sent. Pricing uses standard API rates and excludes Batch, Fast, Ultrafast, regional, FedRAMP, and Private Inference variations. ChatGPT plan limits remain usage-limited and no token allowance is inferred.",
+  "model_ids_note": "GPT-6 Astra, Sol, and Luna remain the active frontier, strong, and cheap policy targets, and GPT-5.6 Terra remains the active mid target. GPT-6.1 Sol and Terra were added as cost-only entries in November. GPT-6.3 Astra, GPT-6.2 Astra, and GPT-6.2 Sol are publicly documented and in the local catalog captured on 2026-12-13, but are also cost-only until policy targets move by deliberate review. GPT-5.6 Sol remains historical cost-only with its post-promotion standard rates. GPT-5.5 is cost-only and absent from the catalog, so it is unavailable. GPT-5.4 nano is deprecated and unavailable. codex-auto-review remains a non-selectable observed id with an explicitly assumed rate. The file preserves existing policy defaults and their reasoning efforts even where the current local catalog reports a different default, because changing a policy target or default is outside a price refresh.",
   "billing_modes": {
     "api": {
       "unit": "USD",
@@ -49,7 +49,7 @@
       "max",
       "ultra"
     ],
-    "reasoning_efforts_note": "Union of reasoning efforts reported by the local `codex debug models` probe on 2026-09-24. Supported levels vary by model; consult each model's supported_reasoning_efforts.",
+    "reasoning_efforts_note": "Shared fixed reasoning-effort tokens reported by the local `codex debug models` probe on 2026-09-24. Supported levels vary by model; consult each model's supported_reasoning_efforts. Model-specific special modes, including GPT-6.3 Astra's persistent reasoning, are deliberately excluded because they are not fixed `model_reasoning_effort` values.",
     "modes": {
       "ultra": {
         "note": "Reported by the local Codex runtime as a supported reasoning effort for GPT-6 Astra and Sol plus GPT-5.6 Terra, with automatic task delegation; GPT-6 Luna does not report support. No pricing multiplier is inferred."
@@ -100,6 +100,106 @@
       },
       "notes": "Active strong worker for difficult implementation, security-sensitive work, complex integration, and independent verification."
     },
+    "gpt-6.3-astra": {
+      "display": "GPT-6.3 Astra",
+      "vendor": "openai",
+      "tier": "cost-only",
+      "available": true,
+      "supported_reasoning_efforts": ["low", "medium", "high", "xhigh", "max", "ultra", "persistent"],
+      "default_reasoning_effort": "medium",
+      "input_per_mtok": 8.0,
+      "cached_input_per_mtok": 0.4,
+      "cache_write_per_mtok": 10.0,
+      "output_per_mtok": 40.0,
+      "long_context": {
+        "threshold_input_tokens": 272000,
+        "input_per_mtok": 16.0,
+        "cached_input_per_mtok": 0.8,
+        "cache_write_per_mtok": 20.0,
+        "output_per_mtok": 60.0
+      },
+      "notes": "Added 2026-12-13. Cost-only entry; not eligible for Polytropos worker routing until the frontier target is moved on purpose. OpenAI documents this public model, its standard and >272K rates, and low through max reasoning. Availability and additional local-catalog effort labels are recorded from the catalog captured on 2026-12-13."
+    },
+    "gpt-6.2-astra": {
+      "display": "GPT-6.2 Astra",
+      "vendor": "openai",
+      "tier": "cost-only",
+      "available": true,
+      "supported_reasoning_efforts": ["low", "medium", "high", "xhigh", "max", "ultra"],
+      "default_reasoning_effort": "low",
+      "input_per_mtok": 8.0,
+      "cached_input_per_mtok": 0.4,
+      "cache_write_per_mtok": 10.0,
+      "output_per_mtok": 40.0,
+      "long_context": {
+        "threshold_input_tokens": 272000,
+        "input_per_mtok": 16.0,
+        "cached_input_per_mtok": 0.8,
+        "cache_write_per_mtok": 20.0,
+        "output_per_mtok": 60.0
+      },
+      "notes": "Added 2026-12-13. Cost-only entry; not eligible for Polytropos worker routing until the frontier target is moved on purpose. OpenAI documents this public model, its standard and >272K rates, and its supported API reasoning surface. Availability and efforts are from the local catalog captured on 2026-12-13."
+    },
+    "gpt-6.2-sol": {
+      "display": "GPT-6.2 Sol",
+      "vendor": "openai",
+      "tier": "cost-only",
+      "available": true,
+      "supported_reasoning_efforts": ["low", "medium", "high", "xhigh", "max", "ultra"],
+      "default_reasoning_effort": "low",
+      "input_per_mtok": 2.0,
+      "cached_input_per_mtok": 0.1,
+      "cache_write_per_mtok": 2.5,
+      "output_per_mtok": 10.0,
+      "long_context": {
+        "threshold_input_tokens": 272000,
+        "input_per_mtok": 4.0,
+        "cached_input_per_mtok": 0.2,
+        "cache_write_per_mtok": 5.0,
+        "output_per_mtok": 15.0
+      },
+      "notes": "Added 2026-12-13. Cost-only entry; not eligible for Polytropos worker routing until the strong target is moved on purpose. OpenAI documents this public model, its standard and >272K rates, and low through max reasoning. Availability and the additional local-catalog effort label are recorded from the catalog captured on 2026-12-13."
+    },
+    "gpt-6.1-sol": {
+      "display": "GPT-6.1 Sol",
+      "vendor": "openai",
+      "tier": "cost-only",
+      "available": true,
+      "supported_reasoning_efforts": ["low", "medium", "high", "xhigh", "max", "ultra"],
+      "default_reasoning_effort": "low",
+      "input_per_mtok": 2.0,
+      "cached_input_per_mtok": 0.1,
+      "cache_write_per_mtok": 2.5,
+      "output_per_mtok": 10.0,
+      "long_context": {
+        "threshold_input_tokens": 272000,
+        "input_per_mtok": 4.0,
+        "cached_input_per_mtok": 0.2,
+        "cache_write_per_mtok": 5.0,
+        "output_per_mtok": 15.0
+      },
+      "notes": "Added 2026-11-16. Cost-only entry; not eligible for Polytropos worker routing until the strong target is moved on purpose. Availability and reasoning efforts are from the local Codex catalog captured on 2026-11-16."
+    },
+    "gpt-6.1-terra": {
+      "display": "GPT-6.1 Terra",
+      "vendor": "openai",
+      "tier": "cost-only",
+      "available": true,
+      "supported_reasoning_efforts": ["low", "medium", "high", "xhigh", "max", "ultra"],
+      "default_reasoning_effort": "low",
+      "input_per_mtok": 1.0,
+      "cached_input_per_mtok": 0.05,
+      "cache_write_per_mtok": 1.25,
+      "output_per_mtok": 5.0,
+      "long_context": {
+        "threshold_input_tokens": 272000,
+        "input_per_mtok": 2.0,
+        "cached_input_per_mtok": 0.1,
+        "cache_write_per_mtok": 2.5,
+        "output_per_mtok": 7.5
+      },
+      "notes": "Added 2026-11-16. Cost-only entry; not eligible for Polytropos worker routing until the mid target is moved on purpose. OpenAI documents this model’s standard and >272K rates. Availability and reasoning efforts are from the local Codex catalog captured on 2026-11-16."
+    },
     "gpt-5.6-sol": {
       "display": "GPT-5.6 Sol",
       "vendor": "openai",
@@ -107,18 +207,18 @@
       "available": true,
       "supported_reasoning_efforts": ["low", "medium", "high", "xhigh", "max", "ultra"],
       "default_reasoning_effort": "low",
-      "input_per_mtok": 4.0,
-      "cached_input_per_mtok": 0.4,
-      "cache_write_per_mtok": 5.0,
-      "output_per_mtok": 20.0,
+      "input_per_mtok": 5.0,
+      "cached_input_per_mtok": 0.5,
+      "cache_write_per_mtok": 6.25,
+      "output_per_mtok": 30.0,
       "long_context": {
         "threshold_input_tokens": 272000,
-        "input_per_mtok": 8.0,
-        "cached_input_per_mtok": 0.8,
-        "cache_write_per_mtok": 10.0,
-        "output_per_mtok": 30.0
+        "input_per_mtok": 10.0,
+        "cached_input_per_mtok": 1.0,
+        "cache_write_per_mtok": 12.5,
+        "output_per_mtok": 45.0
       },
-      "notes": "Historical cost-only entry; not eligible for Polytropos worker routing."
+      "notes": "Historical cost-only entry; not eligible for Polytropos worker routing. Its former promotional rate ended November 30, 2026. The 2026-12-13 snapshot uses the currently published standard and >272K rates."
     },
     "gpt-5.6-terra": {
       "display": "GPT-5.6 Terra",
@@ -172,19 +272,19 @@
       "cache_write_per_mtok": 0.25,
       "output_per_mtok": 1.2,
       "long_context": {
-        "threshold_input_tokens": 200000,
+        "threshold_input_tokens": 272000,
         "input_per_mtok": 0.4,
         "cached_input_per_mtok": 0.04,
         "cache_write_per_mtok": 0.5,
         "output_per_mtok": 1.8
       },
-      "notes": "Historical cost-only entry; not eligible for Polytropos worker routing."
+      "notes": "Historical cost-only entry; not eligible for Polytropos worker routing. The current model page sets the long-context boundary above 272K input tokens."
     },
     "gpt-5.5": {
       "display": "GPT-5.5",
       "vendor": "openai",
       "tier": "cost-only",
-      "available": true,
+      "available": false,
       "supported_reasoning_efforts": ["low", "medium", "high", "xhigh"],
       "default_reasoning_effort": "medium",
       "input_per_mtok": 5.0,
@@ -198,7 +298,7 @@
         "cache_write_per_mtok": null,
         "output_per_mtok": 45.0
       },
-      "notes": "Cost-only entry; not eligible for Polytropos worker routing."
+      "notes": "Cost-only entry; not eligible for Polytropos worker routing. Absent from the local Codex catalog captured on 2026-12-13, so marked unavailable."
     },
     "gpt-5.4-nano": {
       "display": "GPT-5.4 nano",
@@ -209,7 +309,7 @@
       "cached_input_per_mtok": 0.02,
       "cache_write_per_mtok": null,
       "output_per_mtok": 1.25,
-      "notes": "Cost-only entry; not eligible for Polytropos worker routing."
+      "notes": "Cost-only entry; not eligible for Polytropos worker routing. Deprecated and unavailable."
     },
     "codex-auto-review": {
       "display": "Codex auto-review (Codex Desktop)",

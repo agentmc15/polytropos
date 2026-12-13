@@ -23,7 +23,7 @@ python3 bin/copilot_pricing.py knobs    # Copilot: Title-Case display forms
 ```
 
 The two vocabularies never mix. As labeled snapshots of their own files — Codex at
-**2026-09-24** and Copilot at **2026-12-13** — run the two commands above for the live lists.
+**2026-12-13** and Copilot at **2026-12-13** — run the two commands above for the live lists.
 Codex's
 `knobs.reasoning_efforts` in `data/pricing.codex.json` is
 `["low","medium","high","xhigh","max","ultra"]`, the literal tokens passed to
@@ -33,10 +33,13 @@ Codex's
 and a Copilot display word never stands in for a Codex flag value.
 
 The two lists are not the same ladder with different casing, and it is worth naming how they
-differ at both ends. The Codex list is a **union across the roster**, not a per-model menu: its
-`reasoning_efforts_note` records it as what the local Codex runtime's `debug models` probe reported
+differ at both ends. The Codex list is a **shared fixed-effort ladder**, not a per-model menu: its
+`reasoning_efforts_note` records what the local Codex runtime's `debug models` probe reported
 on 2026-09-24, and says supported levels vary by model — consult a model's own
-`supported_reasoning_efforts` before assuming a level is available to it. That probe's union has
+`supported_reasoning_efforts` before assuming a level is available to it. GPT-6.3 Astra's local
+catalog entry also carries `persistent`, which is a model-specific mode. OpenAI's model page says
+to omit reasoning effort when using persistent reasoning, so it is excluded from the shared fixed
+ladder. The fixed ladder has
 no `minimal` and does have `ultra`; the Copilot display list starts at `Low`, has no `Ultra`, and
 tops out at `Max`, matching the CLI's `low | medium | high | xhigh | max` tokens. Where the
 earlier GPT-5.6 announcement ladder (§4) and the Codex file disagree, the file
@@ -78,16 +81,19 @@ verified. Codex's `--effort` path is already live in `bin/codex_execute.py`.
   those, giving more reasoning time than `xhigh`. GPT-5.6 (Sol/Terra/Luna) is GA across ChatGPT,
   Codex, and the API. This is a July snapshot of an announcement, superseded on both ends by the
   next bullet for what Codex actually accepts.
-- **Codex runtime `debug models` probe (2026-09-24), the standing Codex source.** As of
-  `data/pricing.codex.json`'s own `cached_date` **2026-09-24**, `ultra` is **in**
+- **Codex runtime `debug models` probe (2026-09-24) and the local catalog capture
+  (2026-12-13).** The earlier probe established the public fixed-effort ladder and the 2026-12-13 catalog
+  capture supplied availability and supported-effort facts for newer cost-only rows. As of
+  `data/pricing.codex.json`'s own `cached_date` **2026-12-13**, `ultra` is **in**
   `knobs.reasoning_efforts` — a rung on the ladder this file publishes, not only a mode — and
   `minimal` is not. The file keeps a `knobs.modes.ultra` entry for the behavior that comes with
   it; quoting its note: "Reported by the local Codex runtime as a supported reasoning effort for
   Astra, Sol, and Terra, with automatic task delegation; Luna does not report support. No pricing
   multiplier is inferred." Read that literally, and note what it does not say: it does not name a
   fan-out count, it does not say how the delegation is invoked or configured, and it explicitly
-  declines to infer a price effect. It is also per-model, so a level in the union is not a level
-  every model takes.
+  declines to infer a price effect. It is also per-model, so a level in the shared ladder is not a
+  level every model takes. The catalog's GPT-6.3 Astra `persistent` label is a separate special
+  mode, not an extra fixed-effort rung.
 - **`knobs.modes.fast` (same file).** Its note: "Codex fast mode: priority processing
   for time-sensitive work — the published speed lever. CLI surface and pricing impact unpublished
   as of cached_date — no flag or multiplier invented." So `fast` remains a published mode with no
@@ -102,7 +108,7 @@ verified. Codex's `--effort` path is already live in `bin/codex_execute.py`.
   lowercase token ladder `low | medium | high | xhigh | max`. This confirms the headless CLI
   surface; it does not establish that the current execution driver forwards a selection.
 - **Pricing registries.** `data/pricing.codex.json` records the locally observed Codex roster at
-  its 2026-09-24 snapshot and its supported effort sets. `data/pricing.copilot.json` records the
+  its 2026-12-13 snapshot and its supported effort sets. `data/pricing.copilot.json` records the
   Copilot roster at its 2026-12-13 snapshot, with rows that say individually whether a picker or
   zero-prompt check confirmed their slug. Each file models a long-context tier only where its source
   publishes one. Read the current file rather than carrying a historical rate or threshold forward.

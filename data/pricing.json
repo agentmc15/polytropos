@@ -1,6 +1,6 @@
 {
-  "cached_date": "2026-10-07",
-  "update_from": "https://platform.claude.com/docs/en/models/overview and https://platform.claude.com/docs/en/about-claude/pricing",
+  "cached_date": "2026-12-13",
+  "update_from": "Rechecked 2026-12-13 against https://platform.claude.com/docs/en/models/overview and https://platform.claude.com/docs/en/about-claude/pricing. All retained rows, cache rates, context windows, and max-output limits match the source. The file preserves the 2026-11-16 evidence in model notes for the Fable 5.2 addition and Sonnet 5.5 cache-rate correction.",
   "billing_mode": "subscription",
   "cache_read_multiplier": 0.1,
   "cache_write_multiplier_5m": 1.25,
@@ -17,6 +17,16 @@
       "context_window": 1000000,
       "max_output": 128000,
       "notes": "Current frontier model for demanding reasoning and long-horizon agentic work. Adaptive thinking is always on. Cache reads are priced at 0.025x input (the global 0.1x field remains the fallback for earlier models)."
+    },
+    "claude-fable-5-2": {
+      "display": "Fable 5.2",
+      "tier": "frontier",
+      "input_per_mtok": 8.0,
+      "output_per_mtok": 40.0,
+      "cache_read_multiplier": 0.025,
+      "context_window": 1000000,
+      "max_output": 128000,
+      "notes": "Added 2026-11-16 from the pricing page and the models overview, which now lead the frontier column with it at a lower rate than Fable 5.1. Adaptive thinking is always on. Cache reads are priced at 0.025x input. Listed after Fable 5.1 so the frontier tier word keeps resolving to Fable 5.1 until the routing default is moved on purpose; move this row above Fable 5.1 to make it the tier default."
     },
     "claude-fable-5": {
       "display": "Fable 5",
@@ -69,9 +79,10 @@
       "tier": "sonnet",
       "input_per_mtok": 2.0,
       "output_per_mtok": 10.0,
+      "cache_read_multiplier": 0.05,
       "context_window": 1000000,
       "max_output": 128000,
-      "notes": "Current speed-and-intelligence workhorse; successor to Sonnet 5 at the same per-token price. Adaptive thinking; default effort is high, with levels recalibrated from Sonnet 5. Cache reads follow the global 0.1x field: the pricing page's model table lists $0.20/MTok, though its prompt-caching section says 0.05x ($0.10) -- recheck at the next refresh."
+      "notes": "Current speed-and-intelligence workhorse; successor to Sonnet 5 at the same per-token price. Adaptive thinking; default effort is high, with levels recalibrated from Sonnet 5. Cache reads are priced at 0.05x input (the global 0.1x field remains the fallback for earlier models): at the 2026-11-16 refresh the pricing page's model table lists $0.10/MTok, agreeing with its footnote, where the 2026-10-07 table had listed $0.20."
     },
     "claude-sonnet-5": {
       "display": "Sonnet 5",
@@ -79,7 +90,7 @@
       "input_per_mtok": 2.0,
       "output_per_mtok": 10.0,
       "context_window": 1000000,
-      "max_output": 64000,
+      "max_output": 128000,
       "notes": "Superseded by Sonnet 5.5 as the default Sonnet choice at the same per-token price. Retained for historical transcript costing and explicit compatibility pins where the provider still supports it."
     },
     "claude-sonnet-4-6": {
@@ -88,7 +99,7 @@
       "input_per_mtok": 3.0,
       "output_per_mtok": 15.0,
       "context_window": 1000000,
-      "max_output": 64000,
+      "max_output": 128000,
       "notes": "Superseded by Sonnet 5 as the default Sonnet choice. Retained for historical transcript costing and explicit compatibility pins where the provider still supports it."
     },
     "claude-haiku-4-5": {
