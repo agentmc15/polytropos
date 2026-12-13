@@ -528,6 +528,72 @@ class LiveModelRefreshTests(unittest.TestCase):
             with self.subTest(model=model_id):
                 self.assertEqual(pricing["models"][model_id]["tier"], "cost-only")
 
+    def test_november_and_december_rows_are_priced_but_not_routing_targets(self):
+        pricing = cx.load_pricing()
+        expected = {
+            "gpt-6.1-sol": ((2.0, 0.1, 2.5, 10.0), (272000, 4.0, 0.2, 5.0, 15.0)),
+            "gpt-6.1-terra": ((1.0, 0.05, 1.25, 5.0), (272000, 2.0, 0.1, 2.5, 7.5)),
+            "gpt-6.2-sol": ((2.0, 0.1, 2.5, 10.0), (272000, 4.0, 0.2, 5.0, 15.0)),
+            "gpt-6.2-astra": ((8.0, 0.4, 10.0, 40.0), (272000, 16.0, 0.8, 20.0, 60.0)),
+            "gpt-6.3-astra": ((8.0, 0.4, 10.0, 40.0), (272000, 16.0, 0.8, 20.0, 60.0)),
+        }
+        for model_id, (rates, long_rates) in expected.items():
+            with self.subTest(model=model_id):
+                model = pricing["models"][model_id]
+                self.assertEqual(model["tier"], "cost-only")
+                self.assertTrue(model["available"])
+                self.assertEqual(
+                    tuple(model[key] for key in (
+                        "input_per_mtok", "cached_input_per_mtok", "cache_write_per_mtok", "output_per_mtok"
+                    )),
+                    rates,
+                )
+                long_context = model["long_context"]
+                self.assertEqual(
+                    tuple(long_context[key] for key in (
+                        "threshold_input_tokens", "input_per_mtok", "cached_input_per_mtok",
+                        "cache_write_per_mtok", "output_per_mtok"
+                    )),
+                    long_rates,
+                )
+                self.assertIn("not eligible for Polytropos worker routing", model["notes"])
+
+    def test_post_promotion_sol_and_absent_gpt55_are_recorded(self):
+        pricing = cx.load_pricing()
+        sol = pricing["models"]["gpt-5.6-sol"]
+        self.assertEqual(
+            tuple(sol[key] for key in (
+                "input_per_mtok", "cached_input_per_mtok", "cache_write_per_mtok", "output_per_mtok"
+            )),
+            (5.0, 0.5, 6.25, 30.0),
+        )
+        self.assertEqual(
+            tuple(sol["long_context"][key] for key in (
+                "threshold_input_tokens", "input_per_mtok", "cached_input_per_mtok",
+                "cache_write_per_mtok", "output_per_mtok"
+            )),
+            (272000, 10.0, 1.0, 12.5, 45.0),
+        )
+        self.assertFalse(pricing["models"]["gpt-5.5"]["available"])
+
+    def test_gpt56_luna_uses_the_current_long_context_boundary(self):
+        luna = cx.load_pricing()["models"]["gpt-5.6-luna"]
+        self.assertEqual(luna["long_context"]["threshold_input_tokens"], 272000)
+        self.assertEqual(
+            tuple(luna["long_context"][key] for key in (
+                "input_per_mtok", "cached_input_per_mtok", "cache_write_per_mtok", "output_per_mtok"
+            )),
+            (0.4, 0.04, 0.5, 1.8),
+        )
+
+    def test_persistent_reasoning_is_not_a_shared_fixed_effort(self):
+        pricing = cx.load_pricing()
+        shared = pricing["knobs"]["reasoning_efforts"]
+        astra = pricing["models"]["gpt-6.3-astra"]
+        self.assertIn("persistent", astra["supported_reasoning_efforts"])
+        self.assertNotIn("persistent", shared)
+        self.assertIn("not fixed `model_reasoning_effort`", pricing["knobs"]["reasoning_efforts_note"])
+
 
 class CliSmokeTests(unittest.TestCase):
     def test_models_json_against_real_pricing_parses(self):

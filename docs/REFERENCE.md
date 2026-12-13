@@ -137,25 +137,26 @@ Four pricing files are the **single numeric source of truth — one file per har
 
 ### Claude — `data/pricing.json`
 
-Derived from `data/pricing.json`, `cached_date` **2026-10-07** — 11 models, USD per million tokens.
+Derived from `data/pricing.json`, `cached_date` **2026-12-13** — 12 models, USD per million tokens.
 
 | Model id | Display | Tier | Input | Output | Context window | Max output |
 |---|---|---|---:|---:|---:|---:|
 | `claude-fable-5` | Fable 5 | frontier | $10 | $50 | 1,000,000 | 128,000 |
 | `claude-fable-5-1` | Fable 5.1 | frontier | $10 | $50 | 1,000,000 | 128,000 |
+| `claude-fable-5-2` | Fable 5.2 | frontier | $8 | $40 | 1,000,000 | 128,000 |
 | `claude-opus-4-7` | Opus 4.7 | opus | $5 | $25 | 1,000,000 | 128,000 |
 | `claude-opus-4-8` | Opus 4.8 | opus | $5 | $25 | 1,000,000 | 128,000 |
 | `claude-opus-5` | Opus 5 | opus | $5 | $25 | 1,000,000 | 128,000 |
 | `claude-opus-5-5` | Opus 5.5 | opus | $4 | $20 | 1,000,000 | 128,000 |
-| `claude-sonnet-4-6` | Sonnet 4.6 | sonnet | $3 | $15 | 1,000,000 | 64,000 |
-| `claude-sonnet-5` | Sonnet 5 | sonnet | $2 | $10 | 1,000,000 | 64,000 |
+| `claude-sonnet-4-6` | Sonnet 4.6 | sonnet | $3 | $15 | 1,000,000 | 128,000 |
+| `claude-sonnet-5` | Sonnet 5 | sonnet | $2 | $10 | 1,000,000 | 128,000 |
 | `claude-sonnet-5-5` | Sonnet 5.5 | sonnet | $2 | $10 | 1,000,000 | 128,000 |
 | `claude-haiku-4-5` | Haiku 4.5 | haiku | $1 | $5 | 200,000 | 64,000 |
 | `claude-haiku-5-5` | Haiku 5.5 | haiku | $0.1 | $0.5 | 1,000,000 | 128,000 |
 
 File-wide multipliers and modes, from the same file: `billing_mode` `subscription`, `cache_read_multiplier` (0.1×), `cache_write_multiplier_5m` (1.25×), `cache_write_multiplier_1h` (2.0×), `batch_discount` (0.5×). `task_profiles` carries 5 size priors (XS, S, M, L, XL).
 
-Per-model cache-read rates, from the same file: `claude-fable-5-1` (0.025×), `claude-opus-5-5` (0.05×). Each replaces the file-wide `cache_read_multiplier` for that model; the file-wide figure remains the fallback for every other row.
+Per-model cache-read rates, from the same file: `claude-fable-5-1` (0.025×), `claude-fable-5-2` (0.025×), `claude-opus-5-5` (0.05×), `claude-sonnet-5-5` (0.05×). Each replaces the file-wide `cache_read_multiplier` for that model; the file-wide figure remains the fallback for every other row.
 
 Prompt-length pricing, from the same file: `claude-haiku-5-5`'s rates above cover prompts up to its `long_context.threshold_input_tokens` (100,000); one request over that pays its `long_context` rates ($0.5 / $2.5), cache multipliers included. `cost_report`, `session_cost` and the journal apply it per transcript message; anything that prices a summed total (counterfactuals, task-profile estimates, a whole dispatch's usage) uses the base rates and so under-counts such requests.
 
@@ -163,21 +164,26 @@ Each entry's `notes` field carries the operational caveats a router must surface
 
 ### Codex — `data/pricing.codex.json`
 
-Derived from `data/pricing.codex.json`, `cached_date` **2026-09-24** — 9 rows, of which 4 are routable worker/orchestrator tiers; the rest carry a `cost-only` or `non-routing` tier and are never selected for work. USD per million tokens.
+Derived from `data/pricing.codex.json`, `cached_date` **2026-12-13** — 14 rows, of which 4 are routable worker/orchestrator tiers; the rest carry a `cost-only` or `non-routing` tier and are never selected for work. USD per million tokens.
 
 | Model id | Display | Tier | Available | Input | Cached in | Cache write | Output | Long-context block | Efforts |
 |---|---|---|---|---:|---:|---:|---:|---|---|
-| `gpt-6-astra` | GPT-6 Astra | frontier | yes | $10 | $1 | $12.5 | $50 | ≥272,000 in-tok: $20 / $2 / $25 / $75 | **low**, medium, high, xhigh, max, ultra |
-| `gpt-6-sol` | GPT-6 Sol | strong | yes | $2 | $0.2 | $2.5 | $10 | ≥272,000 in-tok: $4 / $0.4 / $5 / $15 | low, **medium**, high, xhigh, max, ultra |
-| `gpt-5.6-terra` | GPT-5.6 Terra | mid | yes | $2 | $0.2 | $2.5 | $12 | ≥272,000 in-tok: $4 / $0.4 / $5 / $18 | low, **medium**, high, xhigh, max, ultra |
-| `gpt-6-luna` | GPT-6 Luna | cheap | yes | $0.1 | $0.01 | $0.125 | $0.5 | ≥272,000 in-tok: $0.2 / $0.02 / $0.25 / $0.75 | low, **medium**, high, xhigh, max |
+| `gpt-6-astra` | GPT-6 Astra | frontier | yes | $10 | $1 | $12.5 | $50 | >272,000 in-tok: $20 / $2 / $25 / $75 | **low**, medium, high, xhigh, max, ultra |
+| `gpt-6-sol` | GPT-6 Sol | strong | yes | $2 | $0.2 | $2.5 | $10 | >272,000 in-tok: $4 / $0.4 / $5 / $15 | low, **medium**, high, xhigh, max, ultra |
+| `gpt-6.3-astra` | GPT-6.3 Astra | cost-only | yes | $8 | $0.4 | $10 | $40 | >272,000 in-tok: $16 / $0.8 / $20 / $60 | low, **medium**, high, xhigh, max, ultra, persistent |
+| `gpt-6.2-astra` | GPT-6.2 Astra | cost-only | yes | $8 | $0.4 | $10 | $40 | >272,000 in-tok: $16 / $0.8 / $20 / $60 | **low**, medium, high, xhigh, max, ultra |
+| `gpt-6.2-sol` | GPT-6.2 Sol | cost-only | yes | $2 | $0.1 | $2.5 | $10 | >272,000 in-tok: $4 / $0.2 / $5 / $15 | **low**, medium, high, xhigh, max, ultra |
+| `gpt-6.1-sol` | GPT-6.1 Sol | cost-only | yes | $2 | $0.1 | $2.5 | $10 | >272,000 in-tok: $4 / $0.2 / $5 / $15 | **low**, medium, high, xhigh, max, ultra |
+| `gpt-6.1-terra` | GPT-6.1 Terra | cost-only | yes | $1 | $0.05 | $1.25 | $5 | >272,000 in-tok: $2 / $0.1 / $2.5 / $7.5 | **low**, medium, high, xhigh, max, ultra |
+| `gpt-5.6-sol` | GPT-5.6 Sol | cost-only | yes | $5 | $0.5 | $6.25 | $30 | >272,000 in-tok: $10 / $1 / $12.5 / $45 | **low**, medium, high, xhigh, max, ultra |
+| `gpt-5.6-terra` | GPT-5.6 Terra | mid | yes | $2 | $0.2 | $2.5 | $12 | >272,000 in-tok: $4 / $0.4 / $5 / $18 | low, **medium**, high, xhigh, max, ultra |
+| `gpt-6-luna` | GPT-6 Luna | cheap | yes | $0.1 | $0.01 | $0.125 | $0.5 | >272,000 in-tok: $0.2 / $0.02 / $0.25 / $0.75 | low, **medium**, high, xhigh, max |
 | `gpt-5.4-nano` | GPT-5.4 nano | cost-only | no | $0.2 | $0.02 | — | $1.25 | — | — |
-| `gpt-5.5` | GPT-5.5 | cost-only | yes | $5 | $0.5 | — | $30 | ≥272,000 in-tok: $10 / $1 / — / $45 | low, **medium**, high, xhigh |
-| `gpt-5.6-luna` | GPT-5.6 Luna | cost-only | yes | $0.2 | $0.02 | $0.25 | $1.2 | ≥200,000 in-tok: $0.4 / $0.04 / $0.5 / $1.8 | low, **medium**, high, xhigh, max |
-| `gpt-5.6-sol` | GPT-5.6 Sol | cost-only | yes | $4 | $0.4 | $5 | $20 | ≥272,000 in-tok: $8 / $0.8 / $10 / $30 | **low**, medium, high, xhigh, max, ultra |
+| `gpt-5.5` | GPT-5.5 | cost-only | no | $5 | $0.5 | — | $30 | >272,000 in-tok: $10 / $1 / — / $45 | low, **medium**, high, xhigh |
+| `gpt-5.6-luna` | GPT-5.6 Luna | cost-only | yes | $0.2 | $0.02 | $0.25 | $1.2 | >272,000 in-tok: $0.4 / $0.04 / $0.5 / $1.8 | low, **medium**, high, xhigh, max |
 | `codex-auto-review` <br>*rate assumed from* `gpt-5.3-codex` | Codex auto-review (Codex Desktop) | non-routing | — | $1.75 | $0.175 | — | $14 | — | — |
 
-The long-context column reads *input / cached input / cache write / output*; the bolded effort is that row's `default_reasoning_effort`. Plans in the same file: `plus` $20/mo (included usage: null), `pro` $200/mo (included usage: null), `business` price not recorded (included usage: null), `enterprise` price not recorded (included usage: null). Effort ladder (`knobs.reasoning_efforts`): low, medium, high, xhigh, max, ultra. Cache: `cache_read_multiplier` (0.1×), `cache_write_multiplier` (1.25×), `cache_min_life_minutes` 30.
+The long-context column reads *input / cached input / cache write / output* and applies only above its shown input threshold; the bolded effort is that row's `default_reasoning_effort`. Plans in the same file: `plus` $20/mo (included usage: null), `pro` $200/mo (included usage: null), `business` price not recorded (included usage: null), `enterprise` price not recorded (included usage: null). Effort ladder (`knobs.reasoning_efforts`): low, medium, high, xhigh, max, ultra. The `persistent` label is model-specific to GPT-6.3 Astra, not a global ladder level. Cache: `cache_read_multiplier` (0.1×), `cache_write_multiplier` (1.25×), `cache_min_life_minutes` 30.
 
 Orchestration policy (same file, `orchestration_policy`): orchestrator tier `frontier` from a `reserved` pool, worker tiers `cheap`, `mid`, `strong`, default worker tier `mid`, maximum worker tier `strong`, verification tier `strong`.
 

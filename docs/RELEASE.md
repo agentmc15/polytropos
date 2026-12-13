@@ -203,8 +203,8 @@ Contract versions are read from the module that owns each one; package versions 
 
 | Harness | Pricing file | cached_date | Models |
 |---|---|---|---|
-| claude-code | `data/pricing.json` | 2026-10-07 | 11 |
-| codex | `data/pricing.codex.json` | 2026-09-24 | 9 |
+| claude-code | `data/pricing.json` | 2026-12-13 | 12 |
+| codex | `data/pricing.codex.json` | 2026-12-13 | 14 |
 | copilot | `data/pricing.copilot.json` | 2026-12-13 | 31 |
 | cursor | `data/pricing.cursor.json` | 2026-09-13 | 0 |
 
@@ -225,7 +225,7 @@ Three answers per capability, never collapsed: does the product support it, has 
 - Install: `claude plugin install polytropos@polytropos-local`
 - Bundle: `skills/ (the plugin itself)`
 - Review form: restricted `--allowedTools` profile (never the blanket grant)
-- Pricing: `data/pricing.json` (`cached_date` 2026-10-07, 11 models)
+- Pricing: `data/pricing.json` (`cached_date` 2026-12-13, 12 models)
 - Evaluation adapter: `workflow_eval.claude_adapter`
 
 | Capability | Product | Implemented | Verified | On | Client | Effective |
@@ -248,7 +248,7 @@ Three answers per capability, never collapsed: does the product support it, has 
 - Install: `python3 bin/harness_select.py install --harness codex`
 - Bundle: `codex/`
 - Review form: `--sandbox read-only`, extra arguments cannot override it
-- Pricing: `data/pricing.codex.json` (`cached_date` 2026-09-24, 9 models)
+- Pricing: `data/pricing.codex.json` (`cached_date` 2026-12-13, 14 models)
 - Evaluation adapter: `workflow_eval.codex_adapter`
 
 | Capability | Product | Implemented | Verified | On | Client | Effective |

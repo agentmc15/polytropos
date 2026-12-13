@@ -11,6 +11,7 @@ Claude Code sessions run on one model at a time, and the price spread across the
 | Model | Input $/MTok | Output $/MTok | Relative cost |
 |---|---:|---:|---|
 | Fable 5.1 | $10 | $50 | 2.5× Opus 5.5, 5× Sonnet, 10× Haiku 4.5 |
+| Fable 5.2 | $8 | $40 | priced below Fable 5.1 and listed after it; not the frontier default yet — the frontier tier keeps resolving to Fable 5.1 until the default is moved on purpose in `pricing.json` |
 | Opus 5.5 | $4 | $20 | default for most workloads |
 | Opus 5 | $5 | $25 | historical costing and compatibility |
 | Sonnet 5.5 | $2 | $10 | speed-and-intelligence workhorse; successor to Sonnet 5 at the same rate |
@@ -18,7 +19,7 @@ Claude Code sessions run on one model at a time, and the price spread across the
 | Haiku 4.5 | $1 | $5 | bulk/simple API work; the haiku tier's current default |
 | Haiku 5.5 | $0.1 | $0.5 | priced for prompts up to its threshold, higher rate above it (see `data/pricing.json`); not the haiku default yet — the haiku tier keeps resolving to Haiku 4.5 until Claude Code can dispatch Haiku 5.5; moving its row up in `pricing.json` is the whole switch |
 
-*(Prices cached 2026-10-07 in `data/pricing.json` — the single source of truth; nothing else hard-codes a price.)*
+*(Prices cached 2026-12-13 in `data/pricing.json` — the single source of truth; nothing else hard-codes a price.)*
 
 Running the frontier tier as a standing default is harmless on a subscription (dollars don't change) but can become an overpayment under pay-per-token billing. Usage mix is local and changes over time, so `python3 bin/cost_report.py --days 30` is the evidence for a current account rather than a fixed example in this guide.
 

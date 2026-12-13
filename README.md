@@ -93,12 +93,12 @@ On Claude Code the effort dial is a session setting, and the guidance for it rid
 
 ## Current model routes
 
-These are **configuration snapshots** — Claude’s checked on 2026-10-07, Codex’s on 2026-09-24, and Copilot on 2026-12-13 — not an automatic feed of new releases or a guarantee for every account. Each harness has its own pricing and model registry; public availability and your client’s picker can still differ. The links lead to the provider catalogs used for this refresh.
+These are **configuration snapshots** — Claude, Codex, and Copilot checked on 2026-12-13 — not an automatic feed of new releases or a guarantee for every account. Each harness has its own pricing and model registry; public availability and your client’s picker can still differ. The links lead to the provider catalogs used for this refresh.
 
 | Harness | Current Polytropos routes | Why an older model may still appear |
 |---|---|---|
-| **Claude Code** · [Anthropic lineup](https://platform.claude.com/docs/en/models/overview) | Fable 5.1 (frontier), Opus 5.5 (strong), Sonnet 5.5 (mid), Haiku 4.5 (cheap). Haiku 5.5 is priced but not yet the cheap-tier default. | Prior generations remain for historical estimates and explicit compatibility pins where the provider still supports them. |
-| **Codex CLI** · [OpenAI lineup](https://developers.openai.com/api/docs/models) | GPT-6 Astra (reserved orchestration), GPT-6 Sol (strong work and verification), GPT-5.6 Terra (mid work), GPT-6 Luna (cheap work). | Terra remains the available mid-tier worker; older Sol/Luna entries are cost-only. |
+| **Claude Code** · [Anthropic lineup](https://platform.claude.com/docs/en/models/overview) | Fable 5.1 (frontier), Opus 5.5 (strong), Sonnet 5.5 (mid), Haiku 4.5 (cheap). Fable 5.2 and Haiku 5.5 are priced but not yet their tiers’ defaults. | Prior generations remain for historical estimates and explicit compatibility pins where the provider still supports them. |
+| **Codex CLI** · [OpenAI lineup](https://developers.openai.com/api/docs/models) | GPT-6 Astra (reserved orchestration), GPT-6 Sol (strong work and verification), GPT-5.6 Terra (mid work), GPT-6 Luna (cheap work). | GPT-6.1 and 6.2/6.3 alternatives are cost-only until a separate routing review moves a target. |
 | **GitHub Copilot CLI** · [GitHub CLI model support](https://docs.github.com/en/copilot/reference/ai-models/supported-models) | The curated roster includes GPT-6 Astra/Sol/Luna and newer GPT-6.2/6.3 alternatives, Claude Fable 5.1 and Opus 5.5, Gemini 3.8 Flash and Gemini 4 Neon, MAI Code 2 and 2 Flash, Grok 4.7, and Kimi K3. | Published support alone does not grant an account access; check `/model` and your organization’s policies. Fable 5.1 has a [data-retention caveat](https://docs.github.com/en/copilot/reference/ai-models/supported-models). |
 
 The canonical files are [Claude `data/pricing.json`](data/pricing.json), [Codex `data/pricing.codex.json`](data/pricing.codex.json), and [Copilot `data/pricing.copilot.json`](data/pricing.copilot.json). Rates, context thresholds, tier defaults, and availability notes belong there; a public catalog entry never silently becomes a routing target.

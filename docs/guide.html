@@ -71,7 +71,7 @@
   <li>Styled version of this guide: <a href="guide.html">guide.html</a></li>
 </ul>
 
-<div class="callout">Prices in this document are a <strong>labeled snapshot</strong> (cached <code>2026-10-07</code>) of <code>data/pricing.json</code> &mdash; the single source of truth. Nothing else hard-codes a price; when <code>pricing.json</code> changes, these tables are updated together with its <code>cached_date</code>.</div>
+<div class="callout">Prices in this document are a <strong>labeled snapshot</strong> (cached <code>2026-12-13</code>) of <code>data/pricing.json</code> &mdash; the single source of truth. Nothing else hard-codes a price; when <code>pricing.json</code> changes, these tables are updated together with its <code>cached_date</code>.</div>
 
 <h2>Table of contents</h2>
 <ol>
@@ -95,10 +95,11 @@
 </ul>
 
 <h2 id="2-the-model-lineup-and-the-two-billing-modes">2. The model lineup and the two billing modes</h2>
-<p>Labeled snapshot (cached <code>2026-10-07</code>, from <code>data/pricing.json</code>):</p>
+<p>Labeled snapshot (cached <code>2026-12-13</code>, from <code>data/pricing.json</code>):</p>
 <table>
   <tr><th>Model</th><th>Input $/MTok</th><th>Output $/MTok</th><th>Best for</th></tr>
   <tr><td class="tier-fable">Fable 5.1</td><td class="num">$10</td><td class="num">$50</td><td>Long-horizon autonomous work, hardest reasoning, planning</td></tr>
+  <tr><td class="tier-fable">Fable 5.2</td><td class="num">$8</td><td class="num">$40</td><td>Priced below Fable 5.1 and listed after it, so it is not the frontier default yet &mdash; the frontier tier keeps resolving to Fable 5.1 until the default is moved on purpose; moving its row above Fable 5.1 in <code>pricing.json</code> switches the tier, and the pages and skills that name Fable 5.1 move in the same change</td></tr>
   <tr><td class="tier-opus">Opus 5.5</td><td class="num">$4</td><td class="num">$20</td><td>Multi-file features, hard debugging, review &mdash; the daily driver</td></tr>
   <tr><td class="tier-sonnet">Sonnet 5.5</td><td class="num">$2</td><td class="num">$10</td><td>Day-to-day workhorse; near the Opus tier at high effort</td></tr>
   <tr><td class="tier-haiku">Haiku 4.5</td><td class="num">$1</td><td class="num">$5</td><td>Classification, extraction, bulk API calls; the haiku tier&rsquo;s current default</td></tr>
@@ -314,7 +315,7 @@ python3 bin/aesop_bridge.py check-budget 25 M claude-sonnet-5-5   # does budget_
 <p><strong>Happens:</strong> the scorecard parses <code>TASKS.md</code> + the <code>outcome:</code> ledger into a verdict &mdash; per-task outcomes, the model mix, and the <strong>cheap-model review-survival rate</strong> &mdash; then, from the <code>session:</code> line, folds in the run's real transcript dollars beside an <strong>all-Fable counterfactual</strong>. <code>--history</code> widens the lens to the per-tier track record across every kit; <code>--by-task</code> (with <code>--session</code>) splits the dollars per task by role; <code>--snapshot</code> / <code>--trend</code> chart first-try rate over time.</p>
 <p><strong>Why:</strong> routing cheap is only a saving if quality held &mdash; this closes the loop with evidence, not faith. Nothing is fabricated: a missing transcript reads <code>null</code>, never a guess.</p>
 
-<p class="note" style="margin-top:3rem; border-top:1px solid var(--line); padding-top:1rem;"><em>polytropos &middot; guide refreshed 2026-10-23 &middot; prices are a labeled snapshot cached <code>2026-10-07</code> in <code>data/pricing.json</code> (single source of truth) &middot; aesop claims pinned to commit <code>5506617</code>.</em></p>
+<p class="note" style="margin-top:3rem; border-top:1px solid var(--line); padding-top:1rem;"><em>polytropos &middot; guide refreshed 2026-10-23 &middot; prices are a labeled snapshot cached <code>2026-12-13</code> in <code>data/pricing.json</code> (single source of truth) &middot; aesop claims pinned to commit <code>5506617</code>.</em></p>
 
 </div>
 </body>

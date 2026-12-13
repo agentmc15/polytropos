@@ -19,7 +19,7 @@ tasks, greenfield builds, brownfield work, backlog burndown, security, and measu
 > test counts are read out of the tree by the command named beside them. An earlier revision of this
 > guide quoted a track record that had gone badly stale; the fix was to stop quoting it (§6).
 
-> Prices in this document are a **labeled snapshot** (cached `2026-10-07`) of
+> Prices in this document are a **labeled snapshot** (cached `2026-12-13`) of
 > `data/pricing.json` — the single source of truth. Nothing else hard-codes a price; when
 > `pricing.json` changes, these tables are updated together with its `cached_date`.
 
@@ -60,11 +60,12 @@ Three moves make that real:
 
 ## 2. The model lineup and the two billing modes
 
-Labeled snapshot (cached `2026-10-07`, from `data/pricing.json`):
+Labeled snapshot (cached `2026-12-13`, from `data/pricing.json`):
 
 | Model | Input $/MTok | Output $/MTok | Best for |
 |---|--:|--:|---|
 | **Fable 5.1** | 10 | 50 | Long-horizon autonomous work, hardest reasoning, planning |
+| **Fable 5.2** | 8 | 40 | Priced below Fable 5.1 and listed after it, so it is not the frontier default yet — the frontier tier keeps resolving to Fable 5.1 until the default is moved on purpose; moving its row above Fable 5.1 in `pricing.json` switches the tier, and the pages and skills that name Fable 5.1 move in the same change |
 | **Opus 5.5** | 4 | 20 | Default for most workloads and long-running agentic coding or knowledge work |
 | **Opus 5** | 5 | 25 | Historical costing and compatibility |
 | **Sonnet 5.5** | 2 | 10 | Speed-and-intelligence workhorse; successor to Sonnet 5 at the same rate |
@@ -1010,5 +1011,5 @@ counts against the revision it names in `assessed_revision`, not against the tre
 ---
 
 *polytropos · guide generated 2026-07-01, refreshed 2026-10-23 · prices are a labeled
-snapshot cached `2026-10-07` in `data/pricing.json` (single source of truth) · aesop claims pinned
+snapshot cached `2026-12-13` in `data/pricing.json` (single source of truth) · aesop claims pinned
 to commit `5506617`.*
