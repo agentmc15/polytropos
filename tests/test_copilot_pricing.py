@@ -486,8 +486,9 @@ class LiveDataStructureTests(unittest.TestCase):
             "gpt-5.6-terra": ((2.0, 0.2, 2.5, 12.0), (4.0, 0.4, 5.0, 18.0), 272000),
             "gpt-5.6-luna": ((0.2, 0.02, 0.25, 1.2), (0.4, 0.04, 0.5, 1.8), 200000),
         }
+        self.assertNotIn("gpt-5.6-terra", pricing["models"])
         for model_id, (base_expected, long_expected, threshold) in expected.items():
-            model = pricing["models"][model_id]
+            model = pricing["models"].get(model_id) or pricing["retired_models"][model_id]
             base = tuple(model[k] for k in (
                 "input_per_mtok", "cached_input_per_mtok",
                 "cache_write_per_mtok", "output_per_mtok",
@@ -543,13 +544,116 @@ class LiveDataStructureTests(unittest.TestCase):
         self.assertIn("Anthropic retention", pricing["models"]["claude-fable-5.1"]["notes"])
         self.assertEqual(pricing["models"]["gemini-3.8-flash"]["promo"]["until"], "2026-12-31")
 
+    def test_2026_11_refresh_rows_carry_github_rates_and_say_they_are_unchecked(self):
+        pricing = cp.load_pricing()
+        expected = {
+            "claude-fable-5.2": (8.0, 0.2, 10.0, 40.0),
+            "gpt-6.1-terra": (1.0, 0.05, 1.25, 5.0),
+            "claude-haiku-5.5": (0.1, 0.01, 0.125, 0.5),
+            "gemini-4-hydrogen": (1.5, 0.075, None, 7.5),
+            "gemini-4-argon": (4.0, 0.2, None, 20.0),
+            "gemini-4-carbon": (4.0, 0.2, None, 20.0),
+            "grok-4.5": (2.0, 0.5, None, 6.0),
+        }
+        defaults = {}
+        for model_id, info in pricing["models"].items():
+            defaults.setdefault(info["tier"], model_id)
+        for model_id, (input_rate, cached_rate, cache_write, output_rate) in expected.items():
+            with self.subTest(model=model_id):
+                model = pricing["models"][model_id]
+                self.assertEqual(model["input_per_mtok"], input_rate)
+                self.assertEqual(model["cached_input_per_mtok"], cached_rate)
+                self.assertEqual(model.get("cache_write_per_mtok"), cache_write)
+                self.assertEqual(model["output_per_mtok"], output_rate)
+                # no CLI was run for these rows: the note must say so and must not borrow
+                # the 2026-09 rows' confirmation wording
+                self.assertIn("no /model picker or zero-prompt CLI check", model["notes"])
+                self.assertNotIn("confirmed this slug", model["notes"])
+                self.assertNotEqual(defaults[model["tier"]], model_id)
+
+        long_blocks = {
+            "gpt-6.1-terra": (272000, 2.0, 0.1, 2.5, 7.5),
+            "claude-haiku-5.5": (100000, 0.5, 0.05, 0.625, 2.5),
+            "grok-4.5": (200000, 4.0, 1.0, None, 12.0),
+        }
+        for model_id, (threshold, input_rate, cached_rate, cache_write, output_rate) in (
+            long_blocks.items()
+        ):
+            with self.subTest(long_context=model_id):
+                block = pricing["models"][model_id]["long_context"]
+                self.assertEqual(block["threshold_tokens"], threshold)
+                self.assertEqual(block["input_per_mtok"], input_rate)
+                self.assertEqual(block["cached_input_per_mtok"], cached_rate)
+                self.assertEqual(block.get("cache_write_per_mtok"), cache_write)
+                self.assertEqual(block["output_per_mtok"], output_rate)
+
+        # Their 2026-11 promotions ended; the current catalog contains standard rates.
+        for model_id in ("gemini-4-argon", "gemini-4-carbon"):
+            self.assertNotIn("promo", pricing["models"][model_id])
+            self.assertIn("prior $2/$0.10/$10 promotional rates", pricing["models"][model_id]["notes"])
+        self.assertIn("Anthropic retention", pricing["models"]["claude-fable-5.2"]["notes"])
+        self.assertEqual(pricing["models"]["claude-sonnet-5.5"]["cached_input_per_mtok"], 0.1)
+        self.assertEqual(pricing["plans"]["max"],
+                         {"usd_per_month": 100, "included_aic_per_month": 20000})
+
+    def test_2026_12_cli_additions_have_published_rates_and_no_account_claim(self):
+        pricing = cp.load_pricing()
+        expected = {
+            "gpt-6.2-astra": ("frontier", (8.0, 0.4, 10.0, 40.0), (272000, 16.0, 0.8, 20.0, 60.0)),
+            "gpt-6.3-astra": ("frontier", (8.0, 0.4, 10.0, 40.0), (272000, 16.0, 0.8, 20.0, 60.0)),
+            "gpt-6.2-sol": ("strong", (2.0, 0.1, 2.5, 10.0), (272000, 4.0, 0.2, 5.0, 15.0)),
+            "gemini-4-neon": ("mid", (3.0, 0.15, None, 15.0), None),
+            "mai-code-2": ("strong", (0.5, 0.025, None, 2.5), None),
+            "mai-code-2-flash": ("cheap", (0.05, 0.005, None, 0.25), None),
+        }
+        defaults = {}
+        for model_id, model in pricing["models"].items():
+            defaults.setdefault(model["tier"], model_id)
+        for model_id, (tier, rates, long_rates) in expected.items():
+            with self.subTest(model=model_id):
+                model = pricing["models"][model_id]
+                self.assertEqual(model["tier"], tier)
+                self.assertEqual(tuple(model.get(key) for key in (
+                    "input_per_mtok", "cached_input_per_mtok", "cache_write_per_mtok", "output_per_mtok"
+                )), rates)
+                self.assertIn("no /model picker or zero-prompt CLI check", model["notes"])
+                self.assertNotEqual(defaults[tier], model_id)
+                if long_rates:
+                    block = model["long_context"]
+                    self.assertEqual(tuple(block.get(key) for key in (
+                        "threshold_tokens", "input_per_mtok", "cached_input_per_mtok",
+                        "cache_write_per_mtok", "output_per_mtok"
+                    )), long_rates)
+                else:
+                    self.assertNotIn("long_context", model)
+
+        for model_id, post_rates in (
+            ("mai-code-2", "$1.00/$0.05/$5.00"),
+            ("mai-code-2-flash", "$0.10/$0.01/$0.50"),
+        ):
+            promo = pricing["models"][model_id]["promo"]
+            self.assertEqual(promo["until"], "2027-05-16")
+            self.assertIn(post_rates, promo["note"])
+        self.assertNotIn("gpt-5.4-nano", pricing["models"])
+
+    def test_2026_12_fast_opus_retirement_preserves_historical_rates(self):
+        pricing = cp.load_pricing()
+        self.assertNotIn("claude-opus-4.8-fast", pricing["models"])
+        model = pricing["retired_models"]["claude-opus-4.8-fast"]
+        self.assertEqual(model["retired_on"], "2026-11-30")
+        self.assertEqual(model["replacement"], "claude-opus-5.5")
+        self.assertEqual(tuple(model[key] for key in (
+            "input_per_mtok", "cached_input_per_mtok", "cache_write_per_mtok", "output_per_mtok"
+        )), (10.0, 1.0, 12.5, 50.0))
+
     def test_active_notes_do_not_claim_superseded_default_or_cheapest_titles(self):
         pricing = cp.load_pricing()
-        opus_48 = pricing["models"]["claude-opus-4.8"]["notes"].lower()
-        mini = pricing["models"]["gpt-5-mini"]["notes"].lower()
-        self.assertNotIn("strongest non-fable", opus_48)
-        self.assertNotIn("default strong-tier pick", opus_48)
-        self.assertNotIn("cheapest input rate on the roster", mini)
+        for model_id, model in pricing["models"].items():
+            notes = model["notes"].lower()
+            with self.subTest(model=model_id):
+                self.assertNotIn("strongest non-fable", notes)
+                self.assertNotIn("default strong-tier pick", notes)
+                self.assertNotIn("cheapest input rate on the roster", notes)
         self.assertIn("gpt-6", pricing["billing_unit"]["note"].lower())
 
     def test_already_retired_rows_are_not_selectable(self):
@@ -557,8 +661,40 @@ class LiveDataStructureTests(unittest.TestCase):
         for model_id in (
             "claude-opus-4.5", "claude-opus-4.6", "claude-sonnet-4.5",
             "claude-sonnet-4.6", "gemini-3.1-pro", "mai-code-1-flash",
+            "claude-opus-4.7", "gemini-3.5-flash", "gemini-3.6-flash", "kimi-k2.7-code",
+            "gemini-3.7-flash", "gpt-5-mini", "gpt-5.4", "gpt-5.4-mini", "gpt-5.5",
+            "claude-opus-5", "gpt-5.6-terra", "claude-opus-4.8",
         ):
             self.assertNotIn(model_id, pricing["models"], model_id)
+            self.assertIn(model_id, pricing["retired_models"], model_id)
+
+    def test_2026_11_retirements_carry_githubs_dates_and_keep_their_rates(self):
+        retired = cp.load_pricing()["retired_models"]
+        expected = {
+            "claude-opus-4.7": ("2026-10-02", "claude-opus-5.5", 5.0, 25.0),
+            "gemini-3.5-flash": ("2026-10-02", "gemini-3.8-flash", 1.5, 9.0),
+            "gemini-3.6-flash": ("2026-10-02", "gemini-3.8-flash", 0.75, 3.75),
+            "kimi-k2.7-code": ("2026-10-02", "kimi-k3", 0.95, 4.0),
+            "gemini-3.7-flash": ("2026-10-19", "gemini-3.8-flash", 0.75, 3.75),
+            "gpt-5-mini": ("2026-10-19", "gpt-6-luna", 0.25, 2.0),
+            "gpt-5.4": ("2026-10-19", "gpt-6.1-sol", 2.5, 15.0),
+            "gpt-5.4-mini": ("2026-10-19", "gpt-6-luna", 0.75, 4.5),
+            "gpt-5.5": ("2026-10-19", "gpt-6.1-sol", 5.0, 30.0),
+            "claude-opus-5": ("2026-11-16", "claude-opus-5.5", 5.0, 25.0),
+            "gpt-5.6-terra": ("2026-11-16", "gpt-6.1-terra", 2.0, 12.0),
+            "claude-opus-4.8": ("2026-11-16", "claude-opus-5.5", 5.0, 25.0),
+        }
+        active = cp.load_pricing()["models"]
+        for model_id, (retired_on, replacement, input_rate, output_rate) in expected.items():
+            with self.subTest(model=model_id):
+                model = retired[model_id]
+                self.assertEqual(model["retired_on"], retired_on)
+                self.assertEqual(model["replacement"], replacement)
+                self.assertIn(replacement, active)
+                self.assertEqual(model["input_per_mtok"], input_rate)
+                self.assertEqual(model["output_per_mtok"], output_rate)
+                self.assertNotIn("promo", model)
+        self.assertIn("annual plans", retired["claude-opus-4.8"]["notes"])
 
     def test_retired_partition_preserves_rates_but_is_not_routable(self):
         pricing = cp.load_pricing()
@@ -575,14 +711,17 @@ class LiveDataStructureTests(unittest.TestCase):
                 pricing, no_prefs=True, exclude_flags=("claude-sonnet-4.6",)
             )
 
-    def test_scheduled_kimi_retirement_is_labeled_while_row_remains_active(self):
-        model = cp.load_pricing()["models"]["kimi-k2.7-code"]
+    def test_kimi_k27_left_the_roster_on_its_scheduled_retirement(self):
+        pricing = cp.load_pricing()
+        self.assertNotIn("kimi-k2.7-code", pricing["models"])
+        model = pricing["retired_models"]["kimi-k2.7-code"]
         self.assertEqual(model["tier"], "mid")
-        self.assertIn("Scheduled to retire 2026-10-02", model["notes"])
-        self.assertIn("Kimi K3", model["notes"])
+        self.assertEqual(model["retired_on"], "2026-10-02")
+        self.assertIn("Retired from Copilot 2026-10-02", model["notes"])
 
-    def test_current_github_rates_cover_grok_and_scheduled_gemini_rows(self):
-        models = cp.load_pricing()["models"]
+    def test_current_github_rates_cover_grok_and_the_retired_gemini_row(self):
+        pricing = cp.load_pricing()
+        models = pricing["models"]
         grok = models["grok-4.6"]
         self.assertEqual(
             (grok["input_per_mtok"], grok["cached_input_per_mtok"], grok["output_per_mtok"]),
@@ -596,12 +735,12 @@ class LiveDataStructureTests(unittest.TestCase):
             ),
             (4.0, 1.0, 12.0),
         )
-        gemini = models["gemini-3.6-flash"]
+        gemini = pricing["retired_models"]["gemini-3.6-flash"]
         self.assertEqual(
             (gemini["input_per_mtok"], gemini["cached_input_per_mtok"], gemini["output_per_mtok"]),
             (0.75, 0.075, 3.75),
         )
-        self.assertEqual(gemini["promo"]["until"], "2026-12-31")
+        self.assertEqual(gemini["retired_on"], "2026-10-02")
 
 
 class CliSmokeTests(unittest.TestCase):

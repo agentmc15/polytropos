@@ -22,12 +22,13 @@ python3 bin/codex_pricing.py knobs      # Codex: lowercase API tokens
 python3 bin/copilot_pricing.py knobs    # Copilot: Title-Case display forms
 ```
 
-The two vocabularies never mix. As a labeled snapshot of each file at its own `cached_date`
-**2026-09-24** — run the two commands above for the live lists — Codex's
+The two vocabularies never mix. As labeled snapshots of their own files — Codex at
+**2026-09-24** and Copilot at **2026-12-13** — run the two commands above for the live lists.
+Codex's
 `knobs.reasoning_efforts` in `data/pricing.codex.json` is
 `["low","medium","high","xhigh","max","ultra"]`, the literal tokens passed to
 `-c model_reasoning_effort=<level>`; Copilot's `knobs.reasoning_efforts` in
-`data/pricing.copilot.json` is `["Minimal","Low","Medium","High","Extra High","Max"]`, what the
+`data/pricing.copilot.json` is `["Low","Medium","High","Extra High","Max"]`, what the
 `/model` picker renders on screen. A Codex token never appears in a Copilot file or bundle body,
 and a Copilot display word never stands in for a Codex flag value.
 
@@ -36,8 +37,9 @@ differ at both ends. The Codex list is a **union across the roster**, not a per-
 `reasoning_efforts_note` records it as what the local Codex runtime's `debug models` probe reported
 on 2026-09-24, and says supported levels vary by model — consult a model's own
 `supported_reasoning_efforts` before assuming a level is available to it. That probe's union has
-no `minimal` and does have `ultra`; the Copilot display list still carries `Minimal` and has no
-`Ultra`. Where the earlier GPT-5.6 announcement ladder (§4) and the Codex file disagree, the file
+no `minimal` and does have `ultra`; the Copilot display list starts at `Low`, has no `Ultra`, and
+tops out at `Max`, matching the CLI's `low | medium | high | xhigh | max` tokens. Where the
+earlier GPT-5.6 announcement ladder (§4) and the Codex file disagree, the file
 governs what `-c model_reasoning_effort=` may actually be set to on this machine, because it is
 what the runtime itself reported.
 
@@ -99,9 +101,10 @@ verified. Codex's `--effort` path is already live in `bin/codex_execute.py`.
   `--effort=LEVEL` and `--reasoning-effort=LEVEL` for headless Copilot commands, with the
   lowercase token ladder `low | medium | high | xhigh | max`. This confirms the headless CLI
   surface; it does not establish that the current execution driver forwards a selection.
-- **Pricing registries (2026-09-24).** `data/pricing.codex.json` records the locally observed
-  Codex roster and its supported effort sets; `data/pricing.copilot.json` records the picker- and
-  zero-prompt-checked Copilot roster. Each file models a long-context tier only where its source
+- **Pricing registries.** `data/pricing.codex.json` records the locally observed Codex roster at
+  its 2026-09-24 snapshot and its supported effort sets. `data/pricing.copilot.json` records the
+  Copilot roster at its 2026-12-13 snapshot, with rows that say individually whether a picker or
+  zero-prompt check confirmed their slug. Each file models a long-context tier only where its source
   publishes one. Read the current file rather than carrying a historical rate or threshold forward.
 
 The pricing files are the live source of truth for all of the above; historical captures explain
@@ -111,7 +114,7 @@ why a field exists but are not substitutes for reading the dated data.
 
 | Open item | Single correctable point |
 |---|---|
-| The four unobserved Copilot display renderings (Minimal/Low/High/Max) | `pricing.copilot.json` → `knobs.reasoning_efforts_note` |
+| The three unobserved Copilot display renderings (Low/High/Max) | `pricing.copilot.json` → `knobs.reasoning_efforts_note` |
 | Polytropos Copilot execution-driver effort forwarding | `bin/copilot_execute.py` plus its CLI contract and tests |
 | `fast` mode's CLI surface and pricing impact (both unpublished); and, now that `ultra` is a ladder rung, how its automatic task delegation is invoked or configured — the note records the behavior, not a control | `pricing.codex.json` → `knobs.modes` notes |
 | Future Copilot roster or picker changes | `pricing.copilot.json` → `model_ids_note` and the dated picker evidence |

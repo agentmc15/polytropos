@@ -2,9 +2,9 @@
   "schema": "copilot-docs/aic-report/v1",
   "pricing_snapshot": {
     "path": "data/pricing.copilot.json",
-    "cached_date": "2026-09-24",
-    "pricing_sha256": "80df97c4c954bf1fc9be1f92f78c006eb25a4eb0d6357ba033d2117df9bbc612",
-    "roster_sha256": "a99041c2aacc42d4b0224c7e5915221b0e27bc2027ec7e0c002517d06faff91b"
+    "cached_date": "2026-12-13",
+    "pricing_sha256": "be25a82e232703689995c9b705e0bab656d60eb26e8667dde61b8e299697316f",
+    "roster_sha256": "ae2d6d551442779f89507282dc0941f35aa0ac1a563d08238836045c311a183f"
   },
   "prefs_snapshot": {
     "source": null,
@@ -32,7 +32,7 @@
       "kind": "markdown",
       "title": "GitHub Copilot CLI Documentation Center",
       "authoring_mode": "estimated",
-      "sources_sha256": "00d18cb940f2528cbeb2c4ad06466ebf88d481942693b4b5a87c5d2c7d58c237",
+      "sources_sha256": "01ee193a45a56d4683e16b5b5d1ab705db1eb54e640db2dbacbe0cecc0721fb1",
       "measurement": {
         "bytes": 3586,
         "words": 564,
@@ -122,7 +122,7 @@
       "kind": "markdown",
       "title": "Safety and cost boundaries",
       "authoring_mode": "estimated",
-      "sources_sha256": "6373596bdce4ed2d04cf0756f5006957b9d0f507720f01412cdd157904d7d908",
+      "sources_sha256": "ee7e22ae06b728ba5b637d6ae818df3259862473c6c5d3d54d13c8fb45173149",
       "measurement": {
         "bytes": 4945,
         "words": 762,
@@ -167,7 +167,7 @@
       "kind": "markdown",
       "title": "Skills reference",
       "authoring_mode": "estimated",
-      "sources_sha256": "e767fd46a82128fdb88666d896b878dde435deea5954e38c5cc4e160342b5cf6",
+      "sources_sha256": "077e7f8ed4c4f0884318a6d749236623e8f90aa0d5a0d5568f59428fc06f4149",
       "measurement": {
         "bytes": 24313,
         "words": 3991,
@@ -212,7 +212,7 @@
       "kind": "markdown",
       "title": "Agents reference",
       "authoring_mode": "estimated",
-      "sources_sha256": "28c94ead697d8032e791b0c79c3b0dd0dcbdb877d444fd7bcb5fb3d0d0d0576d",
+      "sources_sha256": "bcd7880bd8c6b0e52ee5153c8e91c44f47c0a8e95d1d87466ecd927aea52564c",
       "measurement": {
         "bytes": 16454,
         "words": 2662,
@@ -257,11 +257,11 @@
       "kind": "markdown",
       "title": "Models and preferences",
       "authoring_mode": "estimated",
-      "sources_sha256": "cc10186d53449b3b8f318682fc81d2410d997c9e0b54c0d05cad2e945e7e15a1",
+      "sources_sha256": "39d65caea5df97bab2719eecdd1d221d4b19ee85c0c395c874feccf43be0b8b0",
       "measurement": {
-        "bytes": 16561,
-        "words": 2662,
-        "lexemes": 4147,
+        "bytes": 19667,
+        "words": 3260,
+        "lexemes": 4958,
         "ai_output_lexemes": 1577
       },
       "cost": {
@@ -289,7 +289,7 @@
       "authoring_mode": "estimated",
       "markdown_source": "MODELS.md",
       "measurement": {
-        "bytes": 20746
+        "bytes": 24043
       },
       "cost": {
         "usd": 0.0,
@@ -302,7 +302,7 @@
       "kind": "markdown",
       "title": "Costs and AIC accounting",
       "authoring_mode": "estimated",
-      "sources_sha256": "56aaae4f057d60ff023218ec5c5636a457f901569b675980512942cf24242b95",
+      "sources_sha256": "a75e2e6433b729b63fbe5337e722a1b6178aa07db01d6a31ae482899c4e373e1",
       "measurement": {
         "bytes": 8430,
         "words": 1350,
@@ -347,7 +347,7 @@
       "kind": "markdown",
       "title": "Practical workflows",
       "authoring_mode": "estimated",
-      "sources_sha256": "8722d4c5571ea49739ecb53233d1760539c5f42cb408590e8752f53b39b85834",
+      "sources_sha256": "ba6eba7bbca11f1d3c42900d537a347ad69afc9343a8c8d42e79bb0d1d5aa4b6",
       "measurement": {
         "bytes": 12380,
         "words": 1997,

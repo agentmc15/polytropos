@@ -1,12 +1,12 @@
 {
-  "cached_date": "2026-09-24",
+  "cached_date": "2026-12-13",
   "update_from": "https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing",
-  "pricing_refresh_note": "Refreshed 2026-09-24 against GitHub's models-and-pricing page. The model names in this roster's 2026-09 refresh were also observed in this account's Copilot CLI /model picker without sending a model prompt. Direct zero-prompt CLI checks confirmed every newly introduced --model slug in this file, with 0 AIC used.",
-  "model_ids_note": "Roster membership is based on GitHub's public Copilot CLI model matrix plus a 2026-09-24 account /model picker check and zero-prompt CLI checks. `gpt-6-astra`, `gpt-6-sol`, `gpt-6-luna`, `claude-fable-5.1`, `claude-opus-5.5`, `gemini-3.8-flash`, `mai-code-1.1-flash`, `grok-4.7`, and `kimi-k3` each opened with its expected display name and used 0 AIC. File order controls the no-preference default for each tier: GPT-6 Astra, GPT-6 Sol, Gemini 3.8 Flash, and GPT-6 Luna lead their respective lanes. `gpt-6.1-sol` and `claude-sonnet-5.5` were added on 2026-10-04 from GitHub's page and this account's CLI model list, with no zero-prompt check; each follows its predecessor (GPT-6 Sol, Claude Sonnet 5) in its lane, so neither becomes a default by file order. Fable models are available but deliberately do not lead frontier because GitHub documents Anthropic's default retention caveat. Retired models live only in `retired_models`: `bin/copilot_usage.py` may price historical logs from that map, while every routing, preference, forecast, and dispatch path scans active `models` only.",
+  "pricing_refresh_note": "Refreshed 2026-12-13 against GitHub's models-and-pricing page and the Copilot CLI column and retirement history on its supported-models page. Added six priced, CLI-listed models and retired Claude Opus 4.8 fast mode on GitHub's 2026-11-30 date. Applied the published post-promotion Gemini 4 Argon and Carbon rates, preserving their prior promotional rates in their notes. No account /model picker, zero-prompt CLI check, or paid model prompt was run for this refresh; the six new slugs follow the roster naming convention and remain unverified in this account.",
+  "model_ids_note": "Roster membership follows GitHub's public Copilot CLI model matrix, with historical account /model picker and zero-prompt checks documented in individual rows. The 2026-12-13 refresh adds `gpt-6.2-astra`, `gpt-6.2-sol`, `gpt-6.3-astra`, `gemini-4-neon`, `mai-code-2`, and `mai-code-2-flash` from GitHub's pricing page and CLI matrix without an account picker or zero-prompt check; they follow existing lane defaults. GPT-6 Astra, GPT-6 Sol, Gemini 3.8 Flash, and GPT-6 Luna remain the file-order defaults. Fable models remain opt-in due to GitHub's Anthropic retention caveat. GPT-5.4 nano is exclusive to the Codex VS Code extension and is excluded. Retired models live only in `retired_models`, where historical usage may still be priced but routing, preference, forecast, and dispatch paths cannot select them.",
   "billing_unit": {
     "name": "AIC",
     "usd_per_credit": 0.01,
-    "note": "GitHub AI Credit. All model usage is token-metered (input, cached input, output; Anthropic models plus the GPT-5.6 and GPT-6 families also bill cache writes) and settled in AIC. Code completions and next-edit suggestions are not billed in AIC."
+    "note": "GitHub AI Credit. All model usage is token-metered (input, cached input, output; Anthropic models plus the GPT-5.6, GPT-6, GPT-6.1, GPT-6.2, and GPT-6.3 families also bill cache writes) and settled in AIC. Code completions and next-edit suggestions are not billed in AIC."
   },
   "plans": {
     "free": {
@@ -23,7 +23,7 @@
       "included_aic_per_month": 7000
     },
     "max": {
-      "usd_per_month": 200,
+      "usd_per_month": 100,
       "included_aic_per_month": 20000
     },
     "business": {
@@ -37,7 +37,7 @@
       "note": "AIC pooled at the org level; per-seat allowance not fixed here."
     }
   },
-  "plans_note": "Individual paid plans = base credits matched 1:1 to the subscription price plus a flex allotment GitHub can rebalance as model economics change. Max = $200/mo = 20,000 AIC.",
+  "plans_note": "Individual paid plans = base credits matched 1:1 to the subscription price plus a flex allotment GitHub can rebalance as model economics change. Max = $100/mo = 20,000 AIC (10,000 base plus a 10,000 flex allotment).",
   "knobs": {
     "reasoning_efforts": [
       "Low",
@@ -48,7 +48,7 @@
     ],
     "reasoning_efforts_note": "Display-form ladder, ascending. Copilot CLI v1.0.83 --help and GitHub's CLI command reference confirm headless `--effort=LEVEL` and `--reasoning-effort=LEVEL` flags with low|medium|high|xhigh|max values; this list renders those values in the picker-style display form. The /model picker also supports per-model interactive adjustment with left/right arrows. This repository's copilot_execute.py does NOT yet forward either effort flag, so execution-kit runs cannot select effort through the driver; use a direct Copilot CLI invocation or the picker when effort control is required. Do not infer a model's effort support merely from its appearance in this list."
   },
-  "long_context_note": "GitHub's current pricing page supplies the long-context rates modeled on GPT-5.4, GPT-5.5, GPT-5.6, GPT-6, and Grok rows. Long-context rates apply when a single request exceeds the model-specific input threshold; cumulative session totals must not be used to infer that threshold crossing.",
+  "long_context_note": "GitHub's current pricing page supplies long-context rates modeled on the GPT-5.6, GPT-6, GPT-6.1, GPT-6.2, GPT-6.3, Claude Haiku 5.5, and Grok rows. Long-context rates apply when a single request exceeds the model-specific input threshold; cumulative session totals must not be used to infer that threshold crossing.",
   "models": {
     "gpt-6-astra": {
       "display": "GPT-6 Astra",
@@ -76,6 +76,16 @@
       "cache_write_per_mtok": 12.5,
       "output_per_mtok": 50.0,
       "notes": "Account /model picker and a zero-prompt CLI check confirmed this slug on 2026-09-24. GitHub documents default Anthropic retention for Fable requests, so it is an opt-in frontier alternative rather than the no-preference default."
+    },
+    "claude-fable-5.2": {
+      "display": "Claude Fable 5.2",
+      "vendor": "anthropic",
+      "tier": "frontier",
+      "input_per_mtok": 8.0,
+      "cached_input_per_mtok": 0.2,
+      "cache_write_per_mtok": 10.0,
+      "output_per_mtok": 40.0,
+      "notes": "Added 2026-11-16 from GitHub's models-and-pricing page (GA); GitHub's per-client matrix lists it for Copilot CLI. The slug follows this file's naming convention and has had no /model picker or zero-prompt CLI check. GitHub documents default Anthropic retention for Fable requests, so it is an opt-in frontier alternative: it sits after Claude Fable 5.1, and GPT-6 Astra stays the no-preference frontier default."
     },
     "claude-fable-5": {
       "display": "Claude Fable 5",
@@ -131,41 +141,6 @@
       "output_per_mtok": 20.0,
       "notes": "Account /model picker and a zero-prompt CLI check confirmed this slug on 2026-09-24. Current Anthropic strong alternative at lower published rates than prior Opus entries."
     },
-    "claude-opus-4.8": {
-      "display": "Claude Opus 4.8",
-      "vendor": "anthropic",
-      "tier": "strong",
-      "input_per_mtok": 5.0,
-      "cached_input_per_mtok": 0.5,
-      "cache_write_per_mtok": 6.25,
-      "output_per_mtok": 25.0,
-      "notes": "GitHub-listed Anthropic strong alternative. The active strong default is GPT-6 Sol; route by the current tier order and account availability."
-    },
-    "claude-opus-4.7": {
-      "display": "Claude Opus 4.7",
-      "vendor": "anthropic",
-      "tier": "strong",
-      "input_per_mtok": 5.0,
-      "cached_input_per_mtok": 0.5,
-      "cache_write_per_mtok": 6.25,
-      "output_per_mtok": 25.0,
-      "notes": "Scheduled to retire 2026-10-02; GitHub recommends Claude Opus 5. Keep only for compatibility while the provider still lists it."
-    },
-    "gpt-5.5": {
-      "display": "GPT-5.5",
-      "vendor": "openai",
-      "tier": "strong",
-      "input_per_mtok": 5.0,
-      "cached_input_per_mtok": 0.5,
-      "output_per_mtok": 30.0,
-      "long_context": {
-        "threshold_tokens": 272000,
-        "input_per_mtok": 10.0,
-        "cached_input_per_mtok": 1.0,
-        "output_per_mtok": 45.0
-      },
-      "notes": "OpenAI powerful alternative; step-up rates above 272K input tokens. GPT-6 Sol is the current strong default."
-    },
     "gpt-5.3-codex": {
       "display": "GPT-5.3-Codex",
       "vendor": "openai",
@@ -174,16 +149,6 @@
       "cached_input_per_mtok": 0.175,
       "output_per_mtok": 14.0,
       "notes": "Coding-focused OpenAI strong alternative; its active status and pricing are confirmed by GitHub's current catalog."
-    },
-    "claude-opus-4.8-fast": {
-      "display": "Claude Opus 4.8 (fast mode)",
-      "vendor": "anthropic",
-      "tier": "strong",
-      "input_per_mtok": 10.0,
-      "cached_input_per_mtok": 1.0,
-      "cache_write_per_mtok": 12.5,
-      "output_per_mtok": 50.0,
-      "notes": "Preview fast mode with GitHub-listed $10/$1/$12.50/$50 per-MTok rates. Select it only when its latency tradeoff is appropriate for the task."
     },
     "gemini-3.8-flash": {
       "display": "Gemini 3.8 Flash",
@@ -213,43 +178,36 @@
       "vendor": "anthropic",
       "tier": "mid",
       "input_per_mtok": 2.0,
-      "cached_input_per_mtok": 0.2,
+      "cached_input_per_mtok": 0.1,
       "cache_write_per_mtok": 2.5,
       "output_per_mtok": 10.0,
-      "notes": "Added 2026-10-04 from GitHub's models-and-pricing page (GA, same rates as Claude Sonnet 5) and seen in this account's Copilot CLI 1.0.91 model list. Sits after Claude Sonnet 5, which keeps its place in the mid lane; no zero-prompt check was run."
+      "notes": "Added 2026-10-04 from GitHub's models-and-pricing page (GA) and seen in this account's Copilot CLI 1.0.91 model list. Sits after Claude Sonnet 5, which keeps its place in the mid lane; no zero-prompt check was run. At the 2026-11-16 refresh GitHub lists its cached-input rate at $0.10 per MTok, half of Claude Sonnet 5's; the other rates match Claude Sonnet 5."
     },
-    "gpt-5.4": {
-      "display": "GPT-5.4",
+    "gpt-6.1-terra": {
+      "display": "GPT-6.1 Terra",
       "vendor": "openai",
       "tier": "mid",
-      "input_per_mtok": 2.5,
-      "cached_input_per_mtok": 0.25,
-      "output_per_mtok": 15.0,
+      "input_per_mtok": 1.0,
+      "cached_input_per_mtok": 0.05,
+      "cache_write_per_mtok": 1.25,
+      "output_per_mtok": 5.0,
       "long_context": {
         "threshold_tokens": 272000,
-        "input_per_mtok": 5.0,
-        "cached_input_per_mtok": 0.5,
-        "output_per_mtok": 22.5
+        "input_per_mtok": 2.0,
+        "cached_input_per_mtok": 0.1,
+        "cache_write_per_mtok": 2.5,
+        "output_per_mtok": 7.5
       },
-      "notes": "OpenAI workhorse; step-up rates above 272K input tokens."
+      "notes": "Added 2026-11-16 from GitHub's models-and-pricing page (GA); GitHub's per-client matrix lists it for Copilot CLI. The slug follows this file's naming convention and has had no /model picker or zero-prompt CLI check. GitHub classifies it as Versatile and lists base and >272K single-request rates. It follows the Claude Sonnet rows, so Gemini 3.8 Flash stays the no-preference mid default."
     },
-    "gemini-3.5-flash": {
-      "display": "Gemini 3.5 Flash",
+    "gemini-4-hydrogen": {
+      "display": "Gemini 4 Hydrogen",
       "vendor": "google",
       "tier": "mid",
       "input_per_mtok": 1.5,
-      "cached_input_per_mtok": 0.15,
-      "output_per_mtok": 9.0,
-      "notes": "Scheduled to retire 2026-10-02; GitHub recommends Gemini 3.8 Flash. Retained only while the provider still lists it."
-    },
-    "kimi-k2.7-code": {
-      "display": "Kimi K2.7 Code",
-      "vendor": "moonshot",
-      "tier": "mid",
-      "input_per_mtok": 0.95,
-      "cached_input_per_mtok": 0.19,
-      "output_per_mtok": 4.0,
-      "notes": "Scheduled to retire 2026-10-02; GitHub recommends Kimi K3. Retained only while the provider still lists it."
+      "cached_input_per_mtok": 0.075,
+      "output_per_mtok": 7.5,
+      "notes": "Added 2026-11-16 from GitHub's models-and-pricing page (GA); GitHub's per-client matrix lists it for Copilot CLI. The slug follows this file's naming convention and has had no /model picker or zero-prompt CLI check. GitHub classifies it as Versatile. Gemini 3.8 Flash stays the no-preference mid default."
     },
     "gpt-6-luna": {
       "display": "GPT-6 Luna",
@@ -287,23 +245,22 @@
       "output_per_mtok": 5.0,
       "notes": "GitHub-listed Anthropic lightweight alternative for classification, extraction, formatting, and bulk work."
     },
-    "gpt-5-mini": {
-      "display": "GPT-5 mini",
-      "vendor": "openai",
+    "claude-haiku-5.5": {
+      "display": "Claude Haiku 5.5",
+      "vendor": "anthropic",
       "tier": "cheap",
-      "input_per_mtok": 0.25,
-      "cached_input_per_mtok": 0.025,
-      "output_per_mtok": 2.0,
-      "notes": "GitHub-listed OpenAI lightweight alternative for lookups and bulk work. GPT-6 Luna currently has the lowest active input rate."
-    },
-    "gpt-5.4-mini": {
-      "display": "GPT-5.4 mini",
-      "vendor": "openai",
-      "tier": "cheap",
-      "input_per_mtok": 0.75,
-      "cached_input_per_mtok": 0.075,
-      "output_per_mtok": 4.5,
-      "notes": "Lightweight OpenAI model."
+      "input_per_mtok": 0.1,
+      "cached_input_per_mtok": 0.01,
+      "cache_write_per_mtok": 0.125,
+      "output_per_mtok": 0.5,
+      "long_context": {
+        "threshold_tokens": 100000,
+        "input_per_mtok": 0.5,
+        "cached_input_per_mtok": 0.05,
+        "cache_write_per_mtok": 0.625,
+        "output_per_mtok": 2.5
+      },
+      "notes": "Added 2026-11-16 from GitHub's models-and-pricing page (GA); GitHub's per-client matrix lists it for Copilot CLI. The slug follows this file's naming convention and has had no /model picker or zero-prompt CLI check. GitHub classifies it as Lightweight and lists base and >100K single-request rates. It follows Claude Haiku 4.5, and GPT-6 Luna stays the no-preference cheap default."
     },
     "gpt-5.6-sol": {
       "display": "GPT-5.6 Sol",
@@ -322,23 +279,6 @@
       },
       "notes": "OpenAI powerful alternative. GitHub's current pricing page confirms base and >272K single-request rates."
     },
-    "gpt-5.6-terra": {
-      "display": "GPT-5.6 Terra",
-      "vendor": "openai",
-      "tier": "mid",
-      "input_per_mtok": 2.0,
-      "cached_input_per_mtok": 0.2,
-      "output_per_mtok": 12.0,
-      "long_context": {
-        "threshold_tokens": 272000,
-        "input_per_mtok": 4.0,
-        "cached_input_per_mtok": 0.4,
-        "output_per_mtok": 18.0,
-        "cache_write_per_mtok": 5.0
-      },
-      "notes": "Balanced OpenAI mid-tier alternative. GitHub's current pricing page confirms base and >272K single-request rates.",
-      "cache_write_per_mtok": 2.5
-    },
     "gpt-5.6-luna": {
       "display": "GPT-5.6 Luna",
       "vendor": "openai",
@@ -356,29 +296,6 @@
       "notes": "Affordable OpenAI alternative. GitHub's current pricing page confirms base and >200K single-request rates; the lower threshold applies to one request, not cumulative session totals.",
       "cache_write_per_mtok": 0.25
     },
-    "claude-opus-5": {
-      "display": "Claude Opus 5",
-      "vendor": "anthropic",
-      "tier": "strong",
-      "input_per_mtok": 5.0,
-      "cached_input_per_mtok": 0.5,
-      "cache_write_per_mtok": 6.25,
-      "output_per_mtok": 25.0,
-      "notes": "GitHub-listed strong Anthropic alternative. Current official pricing confirms this row."
-    },
-    "gemini-3.6-flash": {
-      "display": "Gemini 3.6 Flash",
-      "vendor": "google",
-      "tier": "mid",
-      "input_per_mtok": 0.75,
-      "cached_input_per_mtok": 0.075,
-      "output_per_mtok": 3.75,
-      "promo": {
-        "until": "2026-12-31",
-        "note": "GitHub-published promotional pricing through 2026-12-31."
-      },
-      "notes": "Scheduled to retire 2026-10-02; GitHub recommends Gemini 3.8 Flash. GitHub's current promotional pricing is published through 2026-12-31; retain this row only while the provider still lists it."
-    },
     "grok-4.6": {
       "display": "Grok 4.6",
       "vendor": "xai",
@@ -393,15 +310,6 @@
         "output_per_mtok": 12.0
       },
       "notes": "GitHub's current pricing page confirms base and >200K single-request rates. Grok 4.7 is the newer current alternative."
-    },
-    "gemini-3.7-flash": {
-      "display": "Gemini 3.7 Flash",
-      "vendor": "google",
-      "tier": "mid",
-      "input_per_mtok": 0.75,
-      "cached_input_per_mtok": 0.075,
-      "output_per_mtok": 3.75,
-      "notes": "GitHub's current pricing page confirms this promotional row; Gemini 3.8 Flash is the newer current alternative."
     },
     "grok-4.7": {
       "display": "Grok 4.7",
@@ -418,6 +326,21 @@
       },
       "notes": "Account /model picker and a zero-prompt CLI check confirmed this slug on 2026-09-24. GitHub lists base and >200K single-request rates."
     },
+    "grok-4.5": {
+      "display": "Grok 4.5",
+      "vendor": "xai",
+      "tier": "mid",
+      "input_per_mtok": 2.0,
+      "cached_input_per_mtok": 0.5,
+      "output_per_mtok": 6.0,
+      "long_context": {
+        "threshold_tokens": 200000,
+        "input_per_mtok": 4.0,
+        "cached_input_per_mtok": 1.0,
+        "output_per_mtok": 12.0
+      },
+      "notes": "Added 2026-11-16 from GitHub's models-and-pricing page (GA); GitHub's per-client matrix lists it for Copilot CLI. The slug follows this file's naming convention and has had no /model picker or zero-prompt CLI check. GitHub classifies it as Versatile and lists base and >200K single-request rates, the same as Grok 4.6 and Grok 4.7."
+    },
     "kimi-k3": {
       "display": "Kimi K3",
       "vendor": "moonshot",
@@ -426,6 +349,110 @@
       "cached_input_per_mtok": 0.3,
       "output_per_mtok": 15.0,
       "notes": "Account /model picker and a zero-prompt CLI check confirmed this slug on 2026-09-24. GitHub classifies it as Powerful."
+    },
+    "gemini-4-argon": {
+      "display": "Gemini 4 Argon",
+      "vendor": "google",
+      "tier": "strong",
+      "input_per_mtok": 4.0,
+      "cached_input_per_mtok": 0.2,
+      "output_per_mtok": 20.0,
+      "notes": "Added 2026-11-16 from GitHub's models-and-pricing page (GA); GitHub's per-client matrix lists it for Copilot CLI. The slug follows this file's naming convention and has had no /model picker or zero-prompt CLI check. GitHub classifies it as Powerful. GPT-6 Sol stays the no-preference strong default. Since 2026-12-01 GitHub lists $4/$0.20/$20 per MTok; the prior $2/$0.10/$10 promotional rates ended 2026-11-30 and apply only to historical usage in that period."
+    },
+    "gemini-4-carbon": {
+      "display": "Gemini 4 Carbon",
+      "vendor": "google",
+      "tier": "strong",
+      "input_per_mtok": 4.0,
+      "cached_input_per_mtok": 0.2,
+      "output_per_mtok": 20.0,
+      "notes": "Added 2026-11-16 from GitHub's models-and-pricing page (GA); GitHub's per-client matrix lists it for Copilot CLI. The slug follows this file's naming convention and has had no /model picker or zero-prompt CLI check. GitHub classifies it as Powerful. GPT-6 Sol stays the no-preference strong default. Since 2026-12-01 GitHub lists $4/$0.20/$20 per MTok; the prior $2/$0.10/$10 promotional rates ended 2026-11-30 and apply only to historical usage in that period."
+    },
+    "gpt-6.2-astra": {
+      "display": "GPT-6.2 Astra",
+      "vendor": "openai",
+      "tier": "frontier",
+      "input_per_mtok": 8.0,
+      "cached_input_per_mtok": 0.4,
+      "cache_write_per_mtok": 10.0,
+      "output_per_mtok": 40.0,
+      "long_context": {
+        "threshold_tokens": 272000,
+        "input_per_mtok": 16.0,
+        "cached_input_per_mtok": 0.8,
+        "cache_write_per_mtok": 20.0,
+        "output_per_mtok": 60.0
+      },
+      "notes": "Added 2026-12-13 from GitHub's models-and-pricing page (GA); GitHub's per-client matrix lists it for Copilot CLI. The slug follows this file's naming convention and has had no /model picker or zero-prompt CLI check. It follows the existing frontier lane default, which remains unchanged."
+    },
+    "gpt-6.3-astra": {
+      "display": "GPT-6.3 Astra",
+      "vendor": "openai",
+      "tier": "frontier",
+      "input_per_mtok": 8.0,
+      "cached_input_per_mtok": 0.4,
+      "cache_write_per_mtok": 10.0,
+      "output_per_mtok": 40.0,
+      "long_context": {
+        "threshold_tokens": 272000,
+        "input_per_mtok": 16.0,
+        "cached_input_per_mtok": 0.8,
+        "cache_write_per_mtok": 20.0,
+        "output_per_mtok": 60.0
+      },
+      "notes": "Added 2026-12-13 from GitHub's models-and-pricing page (GA); GitHub's per-client matrix lists it for Copilot CLI. The slug follows this file's naming convention and has had no /model picker or zero-prompt CLI check. It follows the existing frontier lane default, which remains unchanged."
+    },
+    "gpt-6.2-sol": {
+      "display": "GPT-6.2 Sol",
+      "vendor": "openai",
+      "tier": "strong",
+      "input_per_mtok": 2.0,
+      "cached_input_per_mtok": 0.1,
+      "cache_write_per_mtok": 2.5,
+      "output_per_mtok": 10.0,
+      "long_context": {
+        "threshold_tokens": 272000,
+        "input_per_mtok": 4.0,
+        "cached_input_per_mtok": 0.2,
+        "cache_write_per_mtok": 5.0,
+        "output_per_mtok": 15.0
+      },
+      "notes": "Added 2026-12-13 from GitHub's models-and-pricing page (GA); GitHub's per-client matrix lists it for Copilot CLI. The slug follows this file's naming convention and has had no /model picker or zero-prompt CLI check. It follows the existing strong lane default, which remains unchanged."
+    },
+    "gemini-4-neon": {
+      "display": "Gemini 4 Neon",
+      "vendor": "google",
+      "tier": "mid",
+      "input_per_mtok": 3.0,
+      "cached_input_per_mtok": 0.15,
+      "output_per_mtok": 15.0,
+      "notes": "Added 2026-12-13 from GitHub's models-and-pricing page (GA); GitHub's per-client matrix lists it for Copilot CLI. The slug follows this file's naming convention and has had no /model picker or zero-prompt CLI check. It follows the existing mid lane default, which remains unchanged."
+    },
+    "mai-code-2": {
+      "display": "MAI Code 2",
+      "vendor": "microsoft",
+      "tier": "strong",
+      "input_per_mtok": 0.5,
+      "cached_input_per_mtok": 0.025,
+      "output_per_mtok": 2.5,
+      "promo": {
+        "until": "2027-05-16",
+        "note": "GitHub-published promotional rates through 2027-05-16: $0.50/$0.025/$2.50 per MTok. Starting 2027-05-17: $1.00/$0.05/$5.00 per MTok; refresh the rate fields then."
+      },
+      "notes": "Added 2026-12-13 from GitHub's models-and-pricing page (GA); GitHub's per-client matrix lists it for Copilot CLI. The slug follows this file's naming convention and has had no /model picker or zero-prompt CLI check. It follows the existing strong lane default, which remains unchanged."
+    },
+    "mai-code-2-flash": {
+      "display": "MAI Code 2 Flash",
+      "vendor": "microsoft",
+      "tier": "cheap",
+      "input_per_mtok": 0.05,
+      "cached_input_per_mtok": 0.005,
+      "output_per_mtok": 0.25,
+      "promo": {
+        "until": "2027-05-16",
+        "note": "GitHub-published promotional rates through 2027-05-16: $0.05/$0.005/$0.25 per MTok. Starting 2027-05-17: $0.10/$0.01/$0.50 per MTok; refresh the rate fields then."
+      },
+      "notes": "Added 2026-12-13 from GitHub's models-and-pricing page (GA); GitHub's per-client matrix lists it for Copilot CLI. The slug follows this file's naming convention and has had no /model picker or zero-prompt CLI check. It follows the existing cheap lane default, which remains unchanged."
     }
   },
   "retired_models": {
@@ -504,6 +531,173 @@
       "retired_on": "2026-09-10",
       "replacement": "mai-code-1.1-flash",
       "notes": "Retired from Copilot 2026-09-10; GitHub recommends MAI-Code-1.1-Flash. Retained only for historical usage pricing, never routing."
+    },
+    "claude-opus-4.7": {
+      "display": "Claude Opus 4.7",
+      "vendor": "anthropic",
+      "tier": "strong",
+      "input_per_mtok": 5.0,
+      "cached_input_per_mtok": 0.5,
+      "cache_write_per_mtok": 6.25,
+      "output_per_mtok": 25.0,
+      "retired_on": "2026-10-02",
+      "replacement": "claude-opus-5.5",
+      "notes": "Retired from Copilot 2026-10-02; GitHub suggests the latest Claude Opus model. Retained only for historical usage pricing, never routing."
+    },
+    "gemini-3.5-flash": {
+      "display": "Gemini 3.5 Flash",
+      "vendor": "google",
+      "tier": "mid",
+      "input_per_mtok": 1.5,
+      "cached_input_per_mtok": 0.15,
+      "output_per_mtok": 9.0,
+      "retired_on": "2026-10-02",
+      "replacement": "gemini-3.8-flash",
+      "notes": "Retired from Copilot 2026-10-02; GitHub suggests the latest Gemini Flash model. Retained only for historical usage pricing, never routing."
+    },
+    "gemini-3.6-flash": {
+      "display": "Gemini 3.6 Flash",
+      "vendor": "google",
+      "tier": "mid",
+      "input_per_mtok": 0.75,
+      "cached_input_per_mtok": 0.075,
+      "output_per_mtok": 3.75,
+      "retired_on": "2026-10-02",
+      "replacement": "gemini-3.8-flash",
+      "notes": "Retired from Copilot 2026-10-02; GitHub suggests the latest Gemini Flash model. Retained only for historical usage pricing, never routing. The rates kept here are the promotional ones GitHub listed until retirement."
+    },
+    "kimi-k2.7-code": {
+      "display": "Kimi K2.7 Code",
+      "vendor": "moonshot",
+      "tier": "mid",
+      "input_per_mtok": 0.95,
+      "cached_input_per_mtok": 0.19,
+      "output_per_mtok": 4.0,
+      "retired_on": "2026-10-02",
+      "replacement": "kimi-k3",
+      "notes": "Retired from Copilot 2026-10-02; GitHub suggests the latest Kimi model. Retained only for historical usage pricing, never routing."
+    },
+    "gemini-3.7-flash": {
+      "display": "Gemini 3.7 Flash",
+      "vendor": "google",
+      "tier": "mid",
+      "input_per_mtok": 0.75,
+      "cached_input_per_mtok": 0.075,
+      "output_per_mtok": 3.75,
+      "retired_on": "2026-10-19",
+      "replacement": "gemini-3.8-flash",
+      "notes": "Retired from Copilot 2026-10-19; GitHub suggests the latest Gemini Flash model. Retained only for historical usage pricing, never routing. The rates kept here are the promotional ones GitHub listed until retirement."
+    },
+    "gpt-5-mini": {
+      "display": "GPT-5 mini",
+      "vendor": "openai",
+      "tier": "cheap",
+      "input_per_mtok": 0.25,
+      "cached_input_per_mtok": 0.025,
+      "output_per_mtok": 2.0,
+      "retired_on": "2026-10-19",
+      "replacement": "gpt-6-luna",
+      "notes": "Retired from Copilot 2026-10-19; GitHub suggests the latest GPT Luna model. Retained only for historical usage pricing, never routing."
+    },
+    "gpt-5.4": {
+      "display": "GPT-5.4",
+      "vendor": "openai",
+      "tier": "mid",
+      "input_per_mtok": 2.5,
+      "cached_input_per_mtok": 0.25,
+      "output_per_mtok": 15.0,
+      "long_context": {
+        "threshold_tokens": 272000,
+        "input_per_mtok": 5.0,
+        "cached_input_per_mtok": 0.5,
+        "output_per_mtok": 22.5
+      },
+      "retired_on": "2026-10-19",
+      "replacement": "gpt-6.1-sol",
+      "notes": "Retired from Copilot 2026-10-19; GitHub suggests the latest GPT Sol model. Retained only for historical usage pricing, never routing."
+    },
+    "gpt-5.4-mini": {
+      "display": "GPT-5.4 mini",
+      "vendor": "openai",
+      "tier": "cheap",
+      "input_per_mtok": 0.75,
+      "cached_input_per_mtok": 0.075,
+      "output_per_mtok": 4.5,
+      "retired_on": "2026-10-19",
+      "replacement": "gpt-6-luna",
+      "notes": "Retired from Copilot 2026-10-19; GitHub suggests the latest GPT Luna model. Retained only for historical usage pricing, never routing."
+    },
+    "gpt-5.5": {
+      "display": "GPT-5.5",
+      "vendor": "openai",
+      "tier": "strong",
+      "input_per_mtok": 5.0,
+      "cached_input_per_mtok": 0.5,
+      "output_per_mtok": 30.0,
+      "long_context": {
+        "threshold_tokens": 272000,
+        "input_per_mtok": 10.0,
+        "cached_input_per_mtok": 1.0,
+        "output_per_mtok": 45.0
+      },
+      "retired_on": "2026-10-19",
+      "replacement": "gpt-6.1-sol",
+      "notes": "Retired from Copilot 2026-10-19; GitHub suggests the latest GPT Sol model. Retained only for historical usage pricing, never routing."
+    },
+    "claude-opus-5": {
+      "display": "Claude Opus 5",
+      "vendor": "anthropic",
+      "tier": "strong",
+      "input_per_mtok": 5.0,
+      "cached_input_per_mtok": 0.5,
+      "cache_write_per_mtok": 6.25,
+      "output_per_mtok": 25.0,
+      "retired_on": "2026-11-16",
+      "replacement": "claude-opus-5.5",
+      "notes": "Retired from Copilot 2026-11-16; GitHub suggests the latest Claude Opus model. Retained only for historical usage pricing, never routing."
+    },
+    "gpt-5.6-terra": {
+      "display": "GPT-5.6 Terra",
+      "vendor": "openai",
+      "tier": "mid",
+      "input_per_mtok": 2.0,
+      "cached_input_per_mtok": 0.2,
+      "cache_write_per_mtok": 2.5,
+      "output_per_mtok": 12.0,
+      "long_context": {
+        "threshold_tokens": 272000,
+        "input_per_mtok": 4.0,
+        "cached_input_per_mtok": 0.4,
+        "cache_write_per_mtok": 5.0,
+        "output_per_mtok": 18.0
+      },
+      "retired_on": "2026-11-16",
+      "replacement": "gpt-6.1-terra",
+      "notes": "Retired from Copilot 2026-11-16; GitHub suggests the latest GPT Terra model. Retained only for historical usage pricing, never routing."
+    },
+    "claude-opus-4.8": {
+      "display": "Claude Opus 4.8",
+      "vendor": "anthropic",
+      "tier": "strong",
+      "input_per_mtok": 5.0,
+      "cached_input_per_mtok": 0.5,
+      "cache_write_per_mtok": 6.25,
+      "output_per_mtok": 25.0,
+      "retired_on": "2026-11-16",
+      "replacement": "claude-opus-5.5",
+      "notes": "Retired from Copilot 2026-11-16; GitHub suggests the latest Claude Opus model. Retained only for historical usage pricing, never routing. GitHub keeps it available to individual subscribers on annual plans, and still lists its rates; it is not available on monthly plans, so it is not a routing target here."
+    },
+    "claude-opus-4.8-fast": {
+      "display": "Claude Opus 4.8 (fast mode)",
+      "vendor": "anthropic",
+      "tier": "strong",
+      "input_per_mtok": 10.0,
+      "cached_input_per_mtok": 1.0,
+      "cache_write_per_mtok": 12.5,
+      "output_per_mtok": 50.0,
+      "notes": "Preview fast mode retired from Copilot 2026-11-30; GitHub suggests the latest Claude Opus model. Its $10/$1/$12.50/$50 per-MTok rates remain for historical usage pricing only, never routing.",
+      "retired_on": "2026-11-30",
+      "replacement": "claude-opus-5.5"
     }
   },
   "task_profiles": {

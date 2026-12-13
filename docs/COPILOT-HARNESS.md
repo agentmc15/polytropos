@@ -81,34 +81,43 @@ There are five ways to act on a recommendation:
 
 ## Pricing: AI Credits
 
-Copilot bills all model usage — input, cached input, output; Anthropic models also bill cache
-writes — in **AI Credits (AIC)**, at a fixed USD rate encoded as `billing_unit.usd_per_credit`
-in `data/pricing.copilot.json`. Code completions and next-edit suggestions are not billed in AIC.
+Copilot bills all model usage — input, cached input, output; Anthropic models and the GPT-5.6
+and GPT-6 families also bill cache writes — in **AI Credits (AIC)**, at a fixed USD rate encoded
+as `billing_unit.usd_per_credit` in `data/pricing.copilot.json`. Code completions and next-edit
+suggestions are not billed in AIC.
 
 Paid individual plans match their subscription price to a base AIC allowance 1:1, plus a flex
 allotment GitHub can rebalance: `pro` ($10/mo → 1,500 AIC), `pro-plus` ($39/mo → 7,000 AIC),
-`max` ($200/mo → 20,000 AIC) each carry a fixed `included_aic_per_month` in the data file; `free`
+`max` ($100/mo → 20,000 AIC) each carry a fixed `included_aic_per_month` in the data file; `free`
 has a small variable allowance; `business` and `enterprise` pool AIC at the org level instead of a
 fixed per-seat number. (Recall 1 AIC = `usd_per_credit`, i.e. one cent.)
 
-The table below is a **snapshot of `data/pricing.copilot.json`, cached `2026-09-24`** — treat it
+The table below is a **snapshot of `data/pricing.copilot.json`, cached `2026-12-13`** — treat it
 as a labeled point-in-time reference, not a live source; the file itself is authoritative. Prices
 are USD per million tokens (MTok).
 
-**31 rows. 29 were refreshed from GitHub's models-and-pricing page at `cached_date`
-2026-09-24; `gpt-6.1-sol` (strong, behind the GPT-6 Sol default) and `claude-sonnet-5.5`
-(mid, after Claude Sonnet 5) were added from the same page on 2026-10-04.** The account's Copilot CLI `/model` picker also confirmed the displayed names of
-Claude Fable 5.1, Claude Opus 5.5, GPT-6 Astra/Sol/Luna, Gemini 3.8 Flash,
-MAI-Code-1.1-Flash, Grok 4.7, and Kimi K3 without sending a model prompt.
+**The 31-row snapshot, checked on 2026-12-13,** is cumulative from the published 2026-09-24
+baseline. Seven rows joined in November — `claude-fable-5.2`, `gpt-6.1-terra`,
+`claude-haiku-5.5`, `gemini-4-hydrogen`, `gemini-4-argon`, `gemini-4-carbon`, and `grok-4.5` —
+then six joined in December: `gpt-6.2-astra`, `gpt-6.2-sol`, `gpt-6.3-astra`, `gemini-4-neon`,
+`mai-code-2`, and `mai-code-2-flash`. Twelve rows moved to `retired_models` in the November
+snapshot, followed by `claude-opus-4.8-fast`, retired on 2026-11-30, in December. The refresh also
+applied GitHub's current $4 input / $0.20 cached input / $20 output rates to Gemini 4 Argon and
+Carbon after their promotions ended. The account's Copilot CLI `/model` picker confirmed, on
+2026-09-24 and without sending a model prompt, the displayed names of Claude Fable 5.1, Claude
+Opus 5.5, GPT-6 Astra/Sol/Luna, Gemini 3.8 Flash, MAI-Code-1.1-Flash, Grok 4.7, and Kimi K3.
 
-> **The new slugs are confirmed.** Zero-prompt CLI checks opened `gpt-6-astra`, `gpt-6-sol`,
-> `gpt-6-luna`, `claude-fable-5.1`, `claude-opus-5.5`, `gemini-3.8-flash`,
-> `mai-code-1.1-flash`, `grok-4.7`, and `kimi-k3` with their expected display names and used 0
-> AIC. The file deliberately puts GPT-6 Astra, GPT-6 Sol, Gemini 3.8 Flash, and GPT-6 Luna first
-> in their tiers because file order supplies the no-preference defaults.
+> **Slug evidence differs by row.** Zero-prompt CLI checks on 2026-09-24 opened
+> `gpt-6-astra`, `gpt-6-sol`, `gpt-6-luna`, `claude-fable-5.1`, `claude-opus-5.5`,
+> `gemini-3.8-flash`, `mai-code-1.1-flash`, `grok-4.7`, and `kimi-k3` with their expected display
+> names and used 0 AIC. All 13 rows added after the published baseline come from GitHub's pages
+> alone: no Copilot CLI check was run for them, so their slugs follow the file's naming convention
+> and remain unverified until `/model` shows them. The file deliberately puts GPT-6 Astra, GPT-6
+> Sol, Gemini 3.8 Flash, and GPT-6 Luna first in their tiers because file order supplies the
+> no-preference defaults.
 >
-> **Fable is opt-in.** GitHub says Fable 5 and 5.1 retain prompts and outputs by default for
-> safety classifiers, subject to its documented ZDR/EFS conditions. Both remain selectable, but
+> **Fable is opt-in.** GitHub says Fable 5, 5.1 and 5.2 retain prompts and outputs by default for
+> safety classifiers, subject to its documented ZDR/EFS conditions. All three remain selectable, but
 > GPT-6 Astra is the default frontier lane. Never infer an account's Fable entitlement from this
 > registry; `/model` and organization policy remain authoritative.
 
@@ -116,41 +125,45 @@ MAI-Code-1.1-Flash, Grok 4.7, and Kimi K3 without sending a model prompt.
 |---|---|---|---:|---:|---:|---|
 | frontier | `gpt-6-astra` | openai | $10.00 | $1.00 | $50.00 | long-ctx >272K; default |
 | frontier | `claude-fable-5.1` | anthropic | $10.00 | $0.25 | $50.00 | retention caveat |
+| frontier | `claude-fable-5.2` | anthropic | $8.00 | $0.20 | $40.00 | retention caveat |
 | frontier | `claude-fable-5` | anthropic | $10.00 | $1.00 | $50.00 | retention caveat |
+| frontier | `gpt-6.2-astra` | openai | $8.00 | $0.40 | $40.00 | long-ctx >272K |
+| frontier | `gpt-6.3-astra` | openai | $8.00 | $0.40 | $40.00 | long-ctx >272K |
 | strong | `gpt-6-sol` | openai | $2.00 | $0.20 | $10.00 | long-ctx >272K; default |
 | strong | `gpt-6.1-sol` | openai | $2.00 | $0.10 | $10.00 | long-ctx >272K |
 | strong | `claude-opus-5.5` | anthropic | $4.00 | $0.20 | $20.00 | — |
-| strong | `kimi-k3` | moonshot | $3.00 | $0.30 | $15.00 | — |
-| strong | `claude-opus-4.8-fast` | anthropic | $10.00 | $1.00 | $50.00 | — |
-| strong | `claude-opus-4.7` | anthropic | $5.00 | $0.50 | $25.00 | retires 2026-10-02 |
-| strong | `claude-opus-4.8` | anthropic | $5.00 | $0.50 | $25.00 | — |
-| strong | `claude-opus-5` | anthropic | $5.00 | $0.50 | $25.00 | — |
-| strong | `gpt-5.5` | openai | $5.00 | $0.50 | $30.00 | long-ctx >272K |
+| strong | `gpt-5.3-codex` | openai | $1.75 | $0.175 | $14.00 | — |
 | strong | `gpt-5.6-sol` | openai | $4.00 | $0.40 | $20.00 | long-ctx >272K |
 | strong | `grok-4.6` | xai | $2.00 | $0.50 | $6.00 | long-ctx >200K |
-| strong | `gpt-5.3-codex` | openai | $1.75 | $0.175 | $14.00 | — |
+| strong | `kimi-k3` | moonshot | $3.00 | $0.30 | $15.00 | — |
+| strong | `gemini-4-argon` | google | $4.00 | $0.20 | $20.00 | — |
+| strong | `gemini-4-carbon` | google | $4.00 | $0.20 | $20.00 | — |
+| strong | `gpt-6.2-sol` | openai | $2.00 | $0.10 | $10.00 | long-ctx >272K |
+| strong | `mai-code-2` | microsoft | $0.50 | $0.025 | $2.50 | promo→2027-05-16 |
 | mid | `gemini-3.8-flash` | google | $0.75 | $0.075 | $3.75 | promo→2026-12-31; default |
-| mid | `grok-4.7` | xai | $2.00 | $0.50 | $6.00 | long-ctx >200K |
-| mid | `gpt-5.4` | openai | $2.50 | $0.25 | $15.00 | long-ctx >272K |
-| mid | `gpt-5.6-terra` | openai | $2.00 | $0.20 | $12.00 | long-ctx >272K |
 | mid | `claude-sonnet-5` | anthropic | $2.00 | $0.20 | $10.00 | — |
-| mid | `claude-sonnet-5.5` | anthropic | $2.00 | $0.20 | $10.00 | — |
-| mid | `gemini-3.5-flash` | google | $1.50 | $0.15 | $9.00 | retires 2026-10-02 |
-| mid | `gemini-3.6-flash` | google | $0.75 | $0.075 | $3.75 | promo→2026-12-31; retires 2026-10-02 |
-| mid | `kimi-k2.7-code` | moonshot | $0.95 | $0.19 | $4.00 | retires 2026-10-02 |
-| mid | `gemini-3.7-flash` | google | $0.75 | $0.075 | $3.75 | promo→2026-12-31 |
+| mid | `claude-sonnet-5.5` | anthropic | $2.00 | $0.10 | $10.00 | — |
+| mid | `gpt-6.1-terra` | openai | $1.00 | $0.05 | $5.00 | long-ctx >272K |
+| mid | `gemini-4-hydrogen` | google | $1.50 | $0.075 | $7.50 | — |
+| mid | `grok-4.7` | xai | $2.00 | $0.50 | $6.00 | long-ctx >200K |
+| mid | `grok-4.5` | xai | $2.00 | $0.50 | $6.00 | long-ctx >200K |
+| mid | `gemini-4-neon` | google | $3.00 | $0.15 | $15.00 | — |
 | cheap | `gpt-6-luna` | openai | $0.10 | $0.01 | $0.50 | long-ctx >272K; default |
 | cheap | `mai-code-1.1-flash` | microsoft | $0.20 | $0.02 | $1.20 | — |
 | cheap | `claude-haiku-4.5` | anthropic | $1.00 | $0.10 | $5.00 | — |
-| cheap | `gpt-5.4-mini` | openai | $0.75 | $0.075 | $4.50 | — |
-| cheap | `gpt-5-mini` | openai | $0.25 | $0.025 | $2.00 | — |
+| cheap | `claude-haiku-5.5` | anthropic | $0.10 | $0.01 | $0.50 | long-ctx >100K |
 | cheap | `gpt-5.6-luna` | openai | $0.20 | $0.02 | $1.20 | long-ctx >200K |
+| cheap | `mai-code-2-flash` | microsoft | $0.05 | $0.005 | $0.25 | promo→2027-05-16 |
 
-`gemini-3.8-flash` carries GitHub's published promotional rate through 2026-12-31. Long-context
-rows apply their stepped rates when one request exceeds the stated threshold; the estimator's
-whole-request simplification is documented in `bin/copilot_pricing.py`. Retired rows were removed
-from the active roster; entries scheduled to retire on 2026-10-02 remain explicitly labeled until
-the provider removes them.
+`gemini-3.8-flash` carries GitHub's published promotional rate through 2026-12-31. `mai-code-2`
+and `mai-code-2-flash` carry promotional rates through 2027-05-16; their post-promotion rates are
+recorded in the file. Long-context rows apply their stepped rates when one request exceeds
+the stated threshold; the estimator's whole-request simplification is documented in
+`bin/copilot_pricing.py`. Retired rows are not in this table: they live in the file's
+`retired_models`, each with its `retired_on` date. Two of them, `claude-opus-4.8` and
+`claude-sonnet-4.6`, GitHub still serves to individual subscribers on annual plans; they stay
+retired here because a monthly subscriber cannot select them. GPT-5.4 nano is on GitHub's pricing
+page but not offered in Copilot CLI, so it has no row.
 
 ## Updating Copilot prices
 
@@ -161,10 +174,10 @@ the provider removes them.
 4. Rerun `python3 -m unittest discover -s tests` — `tests/test_copilot_bundle.py` and the cost
    engine's regression tests both read this file.
 
-**The next promo re-check is Gemini 3.8 Flash.** Its `promo.until` is 2026-12-31. Read
-`update_from` at or after that date, then either replace the rate fields and remove the `promo`
-block or restate its extension. The correction never lands in this doc on its own — a table edit
-without a file edit would be inventing a price.
+**The next promo re-check is Gemini 3.8 Flash.** Its `promo.until` is 2026-12-31; MAI Code 2 and
+2 Flash follow on 2027-05-16. Read `update_from` at or after each date, then either replace the
+rate fields and remove the `promo` block or restate its extension. The correction lands in this doc
+together with the data file.
 
 ## Beyond routing: budget mode and `goliath`
 
@@ -234,8 +247,8 @@ every candidate for a role is unavailable the run stops and names the missing ro
 substituting a model outside that role's row. Because `bin/copilot_execute.py` forwards no
 effort flag, a goliath run dispatches directly instead of through that driver. `grok-4.6` and
 `gemini-3.7-flash` were originally added to `data/pricing.copilot.json` for an earlier goliath
-roster, which is why both carry the `price-unverified` caveat in the table above; the current
-roster uses neither Grok nor Gemini.
+roster; GitHub retired `gemini-3.7-flash` on 2026-10-19 and it now lives in `retired_models`. The
+current roster uses neither Grok nor Gemini.
 
 ## Statusline (experimental)
 
