@@ -181,6 +181,13 @@ relying` against the repo or reality before acting on it. Useful flags: `--max-f
 `--budget-chars N` to tighten the cap, `--include-expired` (review flows only), `--json`, and
 `--now YYYY-MM-DD` to pin date math.
 
+In a shared store, pass `--project <slug>` to retrieve that project's facts plus generic facts.
+If no project is given, a mixed-project store returns generic facts only; this avoids silently
+bringing another project's facts into context. A legacy store with facts for only one project
+remains usable without the flag. `--all-projects` is the deliberate, auditable exception and
+includes every project's scoped facts (provider restrictions still apply). It is mutually
+exclusive with `--project`.
+
 **Save** a new fact:
 
 ```bash
@@ -230,3 +237,14 @@ python3 bin/memory_recall.py --demo
   does not ask a model to re-score the candidates.
 - **Embeddings / vector search.** No pip, no network, no vector store — ranking is the pinned
   stdlib lexical algorithm described above, and nothing else.
+
+## Offline recall benchmark
+
+`python3.12 -B tests/recall_benchmark.py` prints a machine-readable, held-out synthetic cohort
+for the `3`, default, and `8` fact caps. Its JSON separates scope/cap invariants from target-fact
+hit rate and mean emitted characters; the deliberately ambiguous dense target may be absent at a
+small cap, so a hit rate below one is measured behavior rather than an invariant failure. To
+compare another checkout against the current revision using the same fixture, run
+`python3.12 -B tests/recall_benchmark.py --repo /path/to/other/checkout`. The tool reads no host
+memory store or provider and reports an older revision's unsupported scope capability as a
+structured degraded outcome rather than inventing equivalence.

@@ -32,6 +32,18 @@ Useful flags: `--max-facts N` / `--budget-chars N` to tighten the cap further th
 defaults, `--include-expired` only for review-style flows (never for normal task recall),
 `--json` for scripting, `--now YYYY-MM-DD` to pin date math.
 
+When the store is shared, name the current project deliberately:
+
+```bash
+python3 "$ROOT/bin/memory_recall.py" --project "<project-slug>" --query "<keywords>"
+```
+
+That returns this project's facts and generic facts. With no `--project`, a mixed-project store
+returns generic facts only; a legacy/single-project store remains compatible. Only use
+`--all-projects` when cross-project recall is intended and safe: it is the explicit exception,
+not a fallback, is mutually exclusive with `--project`, and provider allowlists still filter
+every result.
+
 ## The effectiveness contract
 
 Memory must never make answers worse. Never bulk-inject: do not paste `memory/index.md`,
