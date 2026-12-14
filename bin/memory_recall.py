@@ -127,16 +127,18 @@ def _provenance(meta):
     }
 
 
-def _eligible(meta, project, provider):
+def _eligible(meta, project, provider, all_projects=False, mixed_projects=False):
     """Whether a fact is in scope for this project and this provider.
 
-    Empty scope means "every one", so a store written before these fields existed recalls
-    exactly as it did. A scoped fact is WITHHELD rather than downranked: sending a fact about
-    one client's system to another client's session is not a relevance mistake.
+    Empty project scope remains generic. A scoped fact is WITHHELD rather than downranked:
+    sending a fact about one client's system to another client's session is not a relevance
+    mistake. With no project, scoped facts are eligible only in a legacy/single-project store;
+    a mixed store exposes generic facts unless ``all_projects`` is explicit.
     """
     fact_project = (meta.get("project") or "").strip()
-    if fact_project and project and fact_project != project:
-        return False
+    if fact_project and not all_projects:
+        if (project and fact_project != project) or (not project and mixed_projects):
+            return False
     allowed = [p.strip() for p in (meta.get("providers") or ms.DEFAULT_PROVIDERS).split(",")]
     allowed = [p for p in allowed if p]
     if provider and allowed and "any" not in allowed and provider not in allowed:
@@ -168,7 +170,8 @@ def _render_block(header_line, body):
     return f"{header_line}\n{body}"
 
 
-def recall(memory_dir, query, now, include_expired=False, project=None, provider=None):
+def recall(memory_dir, query, now, include_expired=False, project=None, provider=None,
+           all_projects=False):
     """Read the store and return the gate-surviving facts, sorted (score desc, last_verified
     desc, slug asc) — BEFORE the budget cap. Pure function of the store: no writes, no dispatch.
 
@@ -178,18 +181,41 @@ def recall(memory_dir, query, now, include_expired=False, project=None, provider
 
     ``project`` and ``provider`` are eligibility scopes (step 13): a fact declaring a different
     project, or a provider allowlist this dispatch is not on, is withheld from recall entirely
-    rather than ranked lower. Facts without those fields are eligible everywhere, so an
-    existing store behaves exactly as before.
+    rather than ranked lower. With no project, generic facts remain eligible; scoped facts are
+    recalled from a legacy/single-project store but withheld in a mixed store unless
+    ``all_projects=True`` is explicit. Provider filtering applies in every mode.
     """
+    # Whitespace is not an opt-in to a project scope.  Callers that deliberately request all
+    # projects must not simultaneously claim a project scope, because that ambiguity has no
+    # safe interpretation for a shared store.
+    project = (project or "").strip() or None
+    if not isinstance(all_projects, bool):
+        raise ValueError("all_projects must be a boolean")
+    if project and all_projects:
+        raise ValueError("project and all_projects are mutually exclusive")
+
     facts, notes = ms.load_store(memory_dir)
     terms = _query_terms(query)
+    projects = {str(meta.get("project") or "").strip() for _, meta, _ in facts}
+    projects.discard("")
+    mixed_projects = len(projects) > 1
+    if all_projects:
+        scope_mode = "all-projects"
+    elif project:
+        scope_mode = "project"
+    elif mixed_projects:
+        scope_mode = "generic-only-mixed-project-store"
+    elif projects:
+        scope_mode = "single-project-store"
+    else:
+        scope_mode = "generic-only"
 
     # Partition: expired facts are excluded from recall AND from N/df unless --include-expired.
     corpus = []
     withheld_expired = 0
     withheld_scope = 0
     for slug, meta, body in facts:
-        if not _eligible(meta, project, provider):
+        if not _eligible(meta, project, provider, all_projects, mixed_projects):
             withheld_scope += 1
             continue
         state = ms.staleness_state(meta, now)
@@ -264,6 +290,11 @@ def recall(memory_dir, query, now, include_expired=False, project=None, provider
         "survivors": survivors,
         "withheld_expired": withheld_expired,
         "withheld_scope": withheld_scope,
+        "scope": {
+            "mode": scope_mode,
+            "project": project,
+            "all_projects": all_projects,
+        },
         "notes": notes,
         "store_empty": not facts,
     }
@@ -327,6 +358,10 @@ def render_markdown(result, max_facts, budget_chars):
         lines.append("")
         lines.append(f"({result['withheld_expired']} expired fact(s) withheld — "
                       f"memory_store.py review to prune)")
+    if result["withheld_scope"]:
+        lines.append("")
+        lines.append(f"({result['withheld_scope']} fact(s) withheld by scope — "
+                     f"{result['scope']['mode']})")
     return "\n".join(lines)
 
 
@@ -355,6 +390,7 @@ def render_json(result, max_facts, budget_chars):
         "dropped_for_budget": dropped,
         "withheld_expired": result["withheld_expired"],
         "withheld_scope": result["withheld_scope"],
+        "scope": result["scope"],
         "notes": result["notes"],
     }
     return json.dumps(out, indent=2)
@@ -444,7 +480,9 @@ def main(argv=None):
     ap.add_argument("--max-facts", type=int, default=MAX_FACTS)
     ap.add_argument("--budget-chars", type=int, default=BUDGET_CHARS)
     ap.add_argument("--project", default=None,
-                    help="only recall facts scoped to this project (or to no project)")
+                    help="recall this project's facts plus generic facts")
+    ap.add_argument("--all-projects", action="store_true",
+                    help="explicitly include scoped facts from every project")
     ap.add_argument("--provider", default=None,
                     help="only recall facts this provider is on the allowlist for")
     ap.add_argument("--include-expired", action="store_true",
@@ -456,6 +494,9 @@ def main(argv=None):
                     help="run the pinned synthetic demo in a throwaway temp dir")
     args = ap.parse_args(argv)
 
+    if args.project and args.project.strip() and args.all_projects:
+        ap.error("--project and --all-projects are mutually exclusive")
+
     if args.demo:
         return run_demo()
 
@@ -464,7 +505,8 @@ def main(argv=None):
 
     result = recall(args.memory_dir, args.query, args.now,
                     include_expired=args.include_expired,
-                    project=args.project, provider=args.provider)
+                    project=args.project, provider=args.provider,
+                    all_projects=args.all_projects)
 
     if args.json:
         print(render_json(result, args.max_facts, args.budget_chars))

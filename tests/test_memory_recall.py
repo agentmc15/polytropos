@@ -56,6 +56,8 @@ def _write_fact(memory_dir, slug, **overrides):
         "expires": overrides.get("expires", "never"),
         "confidence": overrides.get("confidence", "high"),
         "source": overrides.get("source", "test"),
+        "project": overrides.get("project", ""),
+        "providers": overrides.get("providers", ms.DEFAULT_PROVIDERS),
     }
     body = overrides.get("body", "")
     path = ms.fact_path(memory_dir, slug)
@@ -272,7 +274,7 @@ class JsonShapeTests(unittest.TestCase):
         data = json.loads(out)
         self.assertEqual(set(data.keys()),
                          {"schema_version", "query", "facts", "dropped_for_budget",
-                          "withheld_expired", "withheld_scope", "notes"})
+                          "withheld_expired", "withheld_scope", "scope", "notes"})
         self.assertEqual(data["schema_version"], 1)
         self.assertEqual(data["query"], ["deploy", "build", "cloudflare", "workers"])
         fact = data["facts"][0]
@@ -401,3 +403,87 @@ class ProvenanceAndScopeTests(unittest.TestCase):
         fact = self._recall(d)["survivors"][0]
         self.assertEqual(fact["provenance"]["trust"], "unspecified")
         self.assertIn("OBSERVATION", fact["header_line"])
+
+
+class SharedStoreScopeTests(unittest.TestCase):
+    """A missing project must not turn a mixed personal store into cross-project recall."""
+
+    QUERY = "deploy cloudflare workers"
+
+    def _mixed_store(self):
+        td = tempfile.TemporaryDirectory()
+        self.addCleanup(td.cleanup)
+        d = Path(td.name)
+        for slug, project, providers in (
+            ("generic-deploy", "", "any"),
+            ("alpha-deploy", "alpha", "claude"),
+            ("beta-deploy", "beta", "codex"),
+        ):
+            _write_fact(d, slug, name=slug, type="project",
+                        tags="deploy cloudflare workers", project=project,
+                        providers=providers,
+                        body="Deploy the Cloudflare Workers application.")
+        _add_noise(d)
+        return d
+
+    def _slugs(self, result):
+        return {fact["slug"] for fact in result["survivors"]}
+
+    def test_omitted_project_withholds_scoped_facts_in_a_mixed_store(self):
+        result = mr.recall(self._mixed_store(), self.QUERY, NOW)
+        self.assertEqual(self._slugs(result), {"generic-deploy"})
+        self.assertEqual(result["withheld_scope"], 2)
+        self.assertEqual(result["scope"]["mode"], "generic-only-mixed-project-store")
+
+    def test_explicit_project_includes_its_facts_and_generic_facts_only(self):
+        result = mr.recall(self._mixed_store(), self.QUERY, NOW, project="alpha",
+                           provider="claude")
+        self.assertEqual(self._slugs(result), {"generic-deploy", "alpha-deploy"})
+        self.assertEqual(result["withheld_scope"], 1)
+        self.assertEqual(result["scope"]["mode"], "project")
+
+    def test_withheld_project_identifiers_stay_out_of_rendered_metadata(self):
+        result = mr.recall(self._mixed_store(), self.QUERY, NOW, project="alpha")
+        self.assertNotIn("beta", mr.render_json(result, mr.MAX_FACTS, mr.BUDGET_CHARS))
+        self.assertNotIn("beta", mr.render_markdown(result, mr.MAX_FACTS, mr.BUDGET_CHARS))
+
+    def test_truthy_strings_are_not_an_all_projects_opt_in(self):
+        with self.assertRaises(ValueError):
+            mr.recall(self._mixed_store(), self.QUERY, NOW, all_projects="false")
+
+    def test_all_projects_is_explicit_and_provider_filter_still_applies(self):
+        result = mr.recall(self._mixed_store(), self.QUERY, NOW, provider="codex",
+                           all_projects=True)
+        self.assertEqual(self._slugs(result), {"generic-deploy", "beta-deploy"})
+        self.assertEqual(result["withheld_scope"], 1)
+        self.assertEqual(result["scope"]["mode"], "all-projects")
+        self.assertTrue(result["scope"]["all_projects"])
+
+    def test_legacy_single_project_store_remains_deliberately_compatible(self):
+        with tempfile.TemporaryDirectory() as d:
+            _write_fact(d, "legacy-deploy", name="Legacy deploy", type="project",
+                        tags="deploy cloudflare workers", project="legacy",
+                        body="Deploy Cloudflare Workers.")
+            _add_noise(d)
+            result = mr.recall(d, self.QUERY, NOW)
+        self.assertEqual(self._slugs(result), {"legacy-deploy"})
+        self.assertEqual(result["scope"]["mode"], "single-project-store")
+
+    def test_cli_json_reports_explicit_all_projects_scope(self):
+        d = self._mixed_store()
+        rc, out = _call_main(_recall_argv(d, self.QUERY, ["--all-projects", "--json"]))
+        self.assertEqual(rc, 0)
+        payload = json.loads(out)
+        self.assertEqual({fact["slug"] for fact in payload["facts"]},
+                         {"generic-deploy", "alpha-deploy", "beta-deploy"})
+        self.assertEqual(payload["scope"]["mode"], "all-projects")
+
+    def test_project_and_all_projects_are_mutually_exclusive(self):
+        with self.assertRaisesRegex(ValueError, "mutually exclusive"):
+            mr.recall(self._mixed_store(), self.QUERY, NOW, project="alpha",
+                      all_projects=True)
+
+    def test_whitespace_project_is_not_an_opt_in_to_project_scope(self):
+        result = mr.recall(self._mixed_store(), self.QUERY, NOW, project="  ")
+        self.assertEqual(self._slugs(result), {"generic-deploy"})
+        self.assertEqual(result["scope"]["mode"], "generic-only-mixed-project-store")

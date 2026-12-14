@@ -24,6 +24,11 @@ python3 "$POLYTROPOS_ROOT/bin/memory_recall.py" --demo
 python3 "$POLYTROPOS_ROOT/bin/memory_store.py" review --memory-dir <memory-dir> --now <YYYY-MM-DD>
 ```
 
+For a shared store, pass `--project <project-slug>`: it returns that project's scoped facts plus
+generic facts. Without it, a mixed-project store returns generic facts only; a single-project
+legacy store remains compatible. `--all-projects` is the explicit cross-project exception, and
+provider allowlists still filter every result.
+
 Inject only the facts returned by recall. Never dump or bulk-read the store/index, bypass the
 relevance gate, or expand the engine's context budget. Preserve each winner's source, confidence,
 expiry, contradiction, and staleness semantics. Store operations always require an explicit
